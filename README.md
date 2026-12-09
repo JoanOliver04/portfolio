@@ -21,12 +21,13 @@ ready · no server, no database, no environment variables.
 
 ## Featured work
 
-The **Projects** section opens with [Planora](https://github.com/JoanOliver04/planora),
-a live product used every day, then the data and applied-AI case studies.
-Each entry has a screenshot gallery, a problem statement and engineering highlights:
+The **Projects** section opens with Lexora and Planora, two products I use every
+day, followed by the data and applied AI case studies. Each project has a
+screenshot gallery and engineering highlights.
 
 | Project | What it is | Stack |
 | --- | --- | --- |
+| [Lexora](https://lexora-one-alpha.vercel.app/en) | Language study app for creating and importing flashcard decks, practising freely and scheduling reviews with FSRS | Next.js · Supabase · FSRS |
 | [Planora](https://github.com/JoanOliver04/planora) | Planner in production for tasks, habits, schedules, events and Focus, with mobile Web Push — built from scratch and still updated | Next.js · Supabase · PWA |
 | [Mini-Game Hub](https://github.com/JoanOliver04/minigame-hub) | 37 offline-capable browser games, 36 with private friend rooms, and 8 solo duels with move-by-move replay | Next.js · TypeScript · Firebase |
 | [Data Fuel](https://github.com/JoanOliver04/Data_Fuel) | Find the cheapest fill-up by **total cost** (fuel + the drive), with explainable ML price forecasts — 690 tests, 86% coverage | FastAPI · React · scikit-learn · SHAP |
@@ -36,6 +37,11 @@ Each entry has a screenshot gallery, a problem statement and engineering highlig
 | [Brain Craft](https://github.com/JoanOliver04/brain-craft-showcase) | Trivia quiz reimagined as a turn-based RPG | Vanilla JS · Firebase |
 
 ---
+
+The Lexora gallery shows the daily queue, mobile review and the deck and concept
+libraries. The public Brighton demo covers vocabulary, grammar and listening.
+[Try it in English](https://lexora-one-alpha.vercel.app/en/demo) or
+[in Spanish](https://lexora-one-alpha.vercel.app/es/demo).
 
 The Planora gallery opens with the welcome screen, followed by the weekly agenda.
 On desktop the agenda shows all

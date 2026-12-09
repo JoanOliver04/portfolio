@@ -64,7 +64,7 @@ const en = {
     backToIndex: "Back to project index",
     liveEyebrow: "In production",
     liveLead:
-      "A product I use every day — built from scratch and still being updated.",
+      "Apps I built and use every day to study languages and organise my week.",
     aiTitle: "Data and applied AI",
     aiLead:
       "A focus on full-stack engineering, data and applied AI — plus the foundation I built along the way.",
@@ -217,7 +217,7 @@ const es: Dictionary = {
     backToIndex: "Volver al índice de proyectos",
     liveEyebrow: "En producción",
     liveLead:
-      "Un producto que uso cada día: nació de cero y se sigue actualizando.",
+      "Aplicaciones que he creado y uso a diario para estudiar idiomas y organizar mi semana.",
     aiTitle: "Datos e IA aplicada",
     aiLead:
       "Con foco en ingeniería full-stack, datos e IA aplicada — y la base que construí por el camino.",
