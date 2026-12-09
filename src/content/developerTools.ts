@@ -58,15 +58,15 @@ export const productivityApps: DeveloperTool[] = [
         }
       },
       {
-        "src": "/projects/lexora/02-study-mobile-dark-es.webp",
-        "aspectRatio": "361 / 1040",
+        "src": "/projects/lexora/02-study-guide-mobile-light-es.webp",
+        "aspectRatio": "390 / 568",
         "label": {
           "en": "Mobile review",
           "es": "Repaso en móvil"
         },
         "caption": {
-          "en": "A revealed grammar card and the four FSRS ratings on mobile in dark mode",
-          "es": "Tarjeta de gramática revelada y las cuatro valoraciones de FSRS en móvil con tema oscuro"
+          "en": "A revealed vocabulary card and the four review ratings in the mobile study guide",
+          "es": "Tarjeta de vocabulario revelada y las cuatro valoraciones de repaso en la guía de estudio para móvil"
         }
       },
       {
@@ -118,27 +118,27 @@ export const productivityApps: DeveloperTool[] = [
         }
       },
       {
-        "src": "/projects/lexora/03-decks-desktop-dark-es.webp",
-        "aspectRatio": "1280 / 919",
+        "src": "/projects/lexora/03-decks-desktop-light-en.webp",
+        "aspectRatio": "1440 / 1280",
         "label": {
           "en": "Decks",
           "es": "Mazos"
         },
         "caption": {
-          "en": "Deck library with search, category and level filters, and the form for creating a deck",
-          "es": "Biblioteca de mazos con buscador, filtros por categoría y nivel, y formulario de creación"
+          "en": "Deck library with travel, grammar and listening decks and the form for creating a deck",
+          "es": "Biblioteca con mazos de viajes, gramática y escucha, y el formulario para crear un mazo"
         }
       },
       {
-        "src": "/projects/lexora/09-concepts-desktop-dark-es.webp",
-        "aspectRatio": "1280 / 1281",
+        "src": "/projects/lexora/09-concepts-desktop-light-en.webp",
+        "aspectRatio": "1440 / 1280",
         "label": {
           "en": "Concepts",
           "es": "Conceptos"
         },
         "caption": {
-          "en": "Concept library with a sample C1 vocabulary entry and the form for adding a concept",
-          "es": "Biblioteca de conceptos con un ejemplo de vocabulario C1 y el formulario para crear un concepto"
+          "en": "Concept library with B1 vocabulary and grammar examples and the form for adding a concept",
+          "es": "Biblioteca con ejemplos de vocabulario y gramática B1, y el formulario para crear un concepto"
         }
       },
       {
@@ -166,15 +166,15 @@ export const productivityApps: DeveloperTool[] = [
         }
       },
       {
-        "src": "/projects/lexora/12-demo-vocabulary-mobile-dark-en.webp",
-        "aspectRatio": "390 / 930",
+        "src": "/projects/lexora/12-demo-vocabulary-mobile-light-en.webp",
+        "aspectRatio": "390 / 900",
         "label": {
           "en": "Demo on mobile",
           "es": "Demo en móvil"
         },
         "caption": {
-          "en": "Brighton vocabulary card and review ratings in the mobile dark theme",
-          "es": "Tarjeta de vocabulario de Brighton y valoraciones de repaso en móvil con tema oscuro"
+          "en": "Brighton vocabulary card and review ratings in the mobile demo",
+          "es": "Tarjeta de vocabulario de Brighton y valoraciones de repaso en la demo para móvil"
         }
       },
       {
