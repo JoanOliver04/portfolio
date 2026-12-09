@@ -33,42 +33,174 @@ export const productivityApps: DeveloperTool[] = [
     },
     images: [
       {
-        src: "/projects/lexora/01-today-desktop-es.webp",
-        thumbnail: "/project-covers/lexora-a5586aed52.webp",
-        aspectRatio: "1440 / 1050",
-        label: { en: "Today", es: "Hoy" },
-        caption: {
-          en: "Today dashboard with four cards due and shortcuts to study, organise decks and import material",
-          es: "Panel Hoy con cuatro tarjetas pendientes y accesos a estudio, mazos e importación",
+        "src": "/projects/lexora/01-landing-desktop-light-en.webp",
+        "thumbnail": "/project-covers/lexora-d29cf9db43.webp",
+        "aspectRatio": "1440 / 750",
+        "label": {
+          "en": "Welcome",
+          "es": "Portada"
         },
+        "caption": {
+          "en": "Public Lexora homepage with the Brighton demo",
+          "es": "Portada pública de Lexora con la demo de Brighton"
+        }
       },
       {
-        src: "/projects/lexora/02-study-mobile-dark-es.webp",
-        aspectRatio: "361 / 1040",
-        label: { en: "Mobile review", es: "Repaso en móvil" },
-        caption: {
-          en: "A revealed grammar card and the four FSRS ratings on mobile in dark mode",
-          es: "Tarjeta de gramática revelada y las cuatro valoraciones de FSRS en móvil con tema oscuro",
+        "src": "/projects/lexora/01-today-desktop-es.webp",
+        "aspectRatio": "1440 / 1050",
+        "label": {
+          "en": "Today",
+          "es": "Hoy"
         },
+        "caption": {
+          "en": "Today dashboard with four cards due and shortcuts to study, organise decks and import material",
+          "es": "Panel Hoy con cuatro tarjetas pendientes y accesos a estudio, mazos e importación"
+        }
       },
       {
-        src: "/projects/lexora/03-decks-desktop-dark-es.webp",
-        aspectRatio: "1280 / 919",
-        label: { en: "Decks", es: "Mazos" },
-        caption: {
-          en: "Deck library with search, category and level filters, and the form for creating a deck",
-          es: "Biblioteca de mazos con buscador, filtros por categoría y nivel, y formulario de creación",
+        "src": "/projects/lexora/02-study-mobile-dark-es.webp",
+        "aspectRatio": "361 / 1040",
+        "label": {
+          "en": "Mobile review",
+          "es": "Repaso en móvil"
         },
+        "caption": {
+          "en": "A revealed grammar card and the four FSRS ratings on mobile in dark mode",
+          "es": "Tarjeta de gramática revelada y las cuatro valoraciones de FSRS en móvil con tema oscuro"
+        }
       },
       {
-        src: "/projects/lexora/04-concepts-desktop-dark-en.webp",
-        aspectRatio: "1280 / 1255",
-        label: { en: "Concepts", es: "Conceptos" },
-        caption: {
-          en: "English concept library with search and a form for adding a vocabulary concept",
-          es: "Biblioteca de conceptos en inglés con buscador y formulario para añadir un concepto de vocabulario",
+        "src": "/projects/lexora/04-demo-vocabulary-desktop-light-en.webp",
+        "aspectRatio": "1440 / 1070",
+        "label": {
+          "en": "Demo: vocabulary",
+          "es": "Demo: vocabulario"
         },
+        "caption": {
+          "en": "Brighton demo with a revealed vocabulary card and the four review ratings",
+          "es": "Demo de Brighton con una tarjeta de vocabulario revelada y las cuatro valoraciones de repaso"
+        }
       },
+      {
+        "src": "/projects/lexora/05-demo-grammar-desktop-light-en.webp",
+        "aspectRatio": "1440 / 1140",
+        "label": {
+          "en": "Demo: grammar",
+          "es": "Demo: gramática"
+        },
+        "caption": {
+          "en": "Sentence completion in the Brighton demo with feedback on the answer",
+          "es": "Ejercicio de completar una frase en la demo de Brighton, con corrección de la respuesta"
+        }
+      },
+      {
+        "src": "/projects/lexora/06-demo-listening-desktop-light-en.webp",
+        "aspectRatio": "1440 / 1316",
+        "label": {
+          "en": "Demo: listening",
+          "es": "Demo: escucha"
+        },
+        "caption": {
+          "en": "Station announcement with audio, transcript and platform choices",
+          "es": "Anuncio de estación con audio, transcripción y opciones de andén"
+        }
+      },
+      {
+        "src": "/projects/lexora/07-demo-results-desktop-light-en.webp",
+        "aspectRatio": "1440 / 1140",
+        "label": {
+          "en": "Demo: results",
+          "es": "Demo: resultados"
+        },
+        "caption": {
+          "en": "Brighton demo results showing the answers and when FSRS schedules the next review",
+          "es": "Resultados de la demo de Brighton con las respuestas y el intervalo hasta el siguiente repaso según FSRS"
+        }
+      },
+      {
+        "src": "/projects/lexora/03-decks-desktop-dark-es.webp",
+        "aspectRatio": "1280 / 919",
+        "label": {
+          "en": "Decks",
+          "es": "Mazos"
+        },
+        "caption": {
+          "en": "Deck library with search, category and level filters, and the form for creating a deck",
+          "es": "Biblioteca de mazos con buscador, filtros por categoría y nivel, y formulario de creación"
+        }
+      },
+      {
+        "src": "/projects/lexora/09-concepts-desktop-dark-es.webp",
+        "aspectRatio": "1280 / 1281",
+        "label": {
+          "en": "Concepts",
+          "es": "Conceptos"
+        },
+        "caption": {
+          "en": "Concept library with a sample C1 vocabulary entry and the form for adding a concept",
+          "es": "Biblioteca de conceptos con un ejemplo de vocabulario C1 y el formulario para crear un concepto"
+        }
+      },
+      {
+        "src": "/projects/lexora/10-help-desktop-light-en.webp",
+        "aspectRatio": "1280 / 720",
+        "label": {
+          "en": "Study guide",
+          "es": "Guía de estudio"
+        },
+        "caption": {
+          "en": "In-app guide to creating a card, reviewing it and checking progress",
+          "es": "Guía de la app para crear una tarjeta, repasarla y consultar el progreso"
+        }
+      },
+      {
+        "src": "/projects/lexora/11-today-mobile-light-es.webp",
+        "aspectRatio": "810 / 1799",
+        "label": {
+          "en": "Today on mobile",
+          "es": "Hoy en móvil"
+        },
+        "caption": {
+          "en": "Mobile dashboard in light mode with quick access to study and import",
+          "es": "Panel Hoy en móvil y tema claro, con accesos rápidos para estudiar e importar"
+        }
+      },
+      {
+        "src": "/projects/lexora/12-demo-vocabulary-mobile-dark-en.webp",
+        "aspectRatio": "390 / 930",
+        "label": {
+          "en": "Demo on mobile",
+          "es": "Demo en móvil"
+        },
+        "caption": {
+          "en": "Brighton vocabulary card and review ratings in the mobile dark theme",
+          "es": "Tarjeta de vocabulario de Brighton y valoraciones de repaso en móvil con tema oscuro"
+        }
+      },
+      {
+        "src": "/projects/lexora/13-landing-mobile-light-es.webp",
+        "aspectRatio": "390 / 844",
+        "label": {
+          "en": "Welcome on mobile",
+          "es": "Portada en móvil"
+        },
+        "caption": {
+          "en": "Public Lexora homepage on mobile in Spanish",
+          "es": "Portada pública de Lexora en móvil y en español"
+        }
+      },
+      {
+        "src": "/projects/lexora/14-login-desktop-light-es.webp",
+        "aspectRatio": "1280 / 881",
+        "label": {
+          "en": "Sign in",
+          "es": "Inicio de sesión"
+        },
+        "caption": {
+          "en": "Lexora sign-in page with Google sign-in in light mode",
+          "es": "Pantalla de inicio de sesión de Lexora con acceso mediante Google en tema claro"
+        }
+      }
     ],
     technologies: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "FSRS", "PWA", "Playwright"],
     badge: { en: "Live product", es: "Producto online" },

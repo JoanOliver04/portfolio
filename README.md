@@ -38,8 +38,9 @@ screenshot gallery and engineering highlights.
 
 ---
 
-The Lexora gallery shows the daily queue, mobile review and the deck and concept
-libraries. The public Brighton demo covers vocabulary, grammar and listening.
+Lexora opens with its public homepage. Its 14 screenshots show the daily queue,
+deck and concept libraries, and review screens on desktop and mobile in light
+and dark themes. The Brighton demo covers vocabulary, grammar and listening.
 [Try it in English](https://lexora-one-alpha.vercel.app/en/demo) or
 [in Spanish](https://lexora-one-alpha.vercel.app/es/demo).
 
