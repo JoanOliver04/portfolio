@@ -12,7 +12,8 @@ test("Planora is presented as a bilingual productivity app", async () => {
 
   assert.match(content, /id: "planora"/);
   assert.match(content, /export const productivityApps/);
-  assert.match(content, /item\.id === "planora"/);
+  const apps = content.split("export const developerTools")[0];
+  assert.match(apps, /id: "lexora"[\s\S]*id: "planora"/);
   assert.match(content, /https:\/\/github\.com\/JoanOliver04\/planora/);
   assert.match(content, /A planner I built from scratch/);
   assert.match(content, /Un planificador que construí desde cero/);
@@ -33,7 +34,7 @@ test("Planora is presented as a bilingual productivity app", async () => {
   assert.doesNotMatch(academicProjects, /id: "planora"/);
 });
 
-test("Planora leads the Projects section and stays out of the AI list", async () => {
+test("Productivity apps lead the Projects section before the AI list", async () => {
   const component = await readFile(componentPath, "utf8");
   const page = await readFile(pagePath, "utf8");
   const projectsSection = await readFile(

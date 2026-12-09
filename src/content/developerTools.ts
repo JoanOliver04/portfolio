@@ -4,7 +4,89 @@ import type { DeveloperTool } from "@/types";
  * Public productivity products and developer utilities shown separately from academic
  * portfolio work. Entries must link only to verifiable public resources.
  */
-const portfolioProducts: DeveloperTool[] = [
+export const productivityApps: DeveloperTool[] = [
+  {
+    id: "lexora",
+    name: "Lexora",
+    indexSummary: { en: "Language study with spaced repetition", es: "Idiomas con repetición espaciada" },
+    description: {
+      en: "I built Lexora to study English with my own material. I use it to organise vocabulary, grammar and phrases into decks and review them throughout the week.",
+      es: "Creé Lexora para estudiar inglés con mi propio material. La uso para organizar vocabulario, gramática y frases en mazos y repasarlos durante la semana.",
+    },
+    details: {
+      en: "I can follow the daily review queue or practise selected decks at my own pace. The public Brighton demo takes you through a flashcard, a grammar exercise and a station announcement, then shows when FSRS would schedule your next review.",
+      es: "Puedo seguir la cola diaria de repasos o practicar los mazos que elija a mi ritmo. La demo pública de Brighton incluye una tarjeta, un ejercicio de gramática y un anuncio de estación. Al terminar, muestra cuándo programaría FSRS el siguiente repaso.",
+    },
+    highlights: {
+      en: [
+        "Each card keeps its own learning state. PostgreSQL saves the new schedule and its review log in one transaction, so retrying a save does not duplicate a review.",
+        "Import TXT or CSV decks with a preview and duplicate detection, or practise a B1 deck with shared readings and audio.",
+        "Course statistics show review activity, difficult cards and upcoming reviews. Each account can download and restore a backup, including model audio.",
+        "Installable bilingual PWA with keyboard controls and private courses protected by Supabase row-level security.",
+      ],
+      es: [
+        "Cada tarjeta tiene su propio estado de aprendizaje. PostgreSQL guarda la nueva fecha y el historial en una transacción, de modo que reintentar el guardado no duplica el repaso.",
+        "Importa mazos TXT o CSV con vista previa y detección de duplicados, o practica con mazos de destrezas B1 que comparten lecturas y audios.",
+        "Las estadísticas del curso muestran actividad, tarjetas difíciles y próximos repasos. Cada cuenta puede descargar y restaurar una copia con sus audios modelo.",
+        "PWA bilingüe instalable con atajos de teclado y cursos privados protegidos por permisos por fila en Supabase.",
+      ],
+    },
+    images: [
+      {
+        src: "/projects/lexora/01-today-desktop-es.webp",
+        thumbnail: "/project-covers/lexora-a5586aed52.webp",
+        aspectRatio: "1440 / 1050",
+        label: { en: "Today", es: "Hoy" },
+        caption: {
+          en: "Today dashboard with four cards due and shortcuts to study, organise decks and import material",
+          es: "Panel Hoy con cuatro tarjetas pendientes y accesos a estudio, mazos e importación",
+        },
+      },
+      {
+        src: "/projects/lexora/02-study-mobile-dark-es.webp",
+        aspectRatio: "361 / 1040",
+        label: { en: "Mobile review", es: "Repaso en móvil" },
+        caption: {
+          en: "A revealed grammar card and the four FSRS ratings on mobile in dark mode",
+          es: "Tarjeta de gramática revelada y las cuatro valoraciones de FSRS en móvil con tema oscuro",
+        },
+      },
+      {
+        src: "/projects/lexora/03-decks-desktop-dark-es.webp",
+        aspectRatio: "1280 / 919",
+        label: { en: "Decks", es: "Mazos" },
+        caption: {
+          en: "Deck library with search, category and level filters, and the form for creating a deck",
+          es: "Biblioteca de mazos con buscador, filtros por categoría y nivel, y formulario de creación",
+        },
+      },
+      {
+        src: "/projects/lexora/04-concepts-desktop-dark-en.webp",
+        aspectRatio: "1280 / 1255",
+        label: { en: "Concepts", es: "Conceptos" },
+        caption: {
+          en: "English concept library with search and a form for adding a vocabulary concept",
+          es: "Biblioteca de conceptos en inglés con buscador y formulario para añadir un concepto de vocabulario",
+        },
+      },
+    ],
+    technologies: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "FSRS", "PWA", "Playwright"],
+    badge: { en: "Live product", es: "Producto online" },
+    metadata: {
+      en: "Personal project · In production · Used daily",
+      es: "Proyecto personal · En producción · Uso diario",
+    },
+    repositoryUrl: "https://github.com/JoanOliver04/lexora",
+    liveUrl: {
+      en: "https://lexora-one-alpha.vercel.app/en",
+      es: "https://lexora-one-alpha.vercel.app/es",
+    },
+    demoUrl: {
+      en: "https://lexora-one-alpha.vercel.app/en/demo",
+      es: "https://lexora-one-alpha.vercel.app/es/demo",
+    },
+    license: "Source available",
+  },
   {
     id: "planora",
     name: "Planora",
@@ -229,6 +311,9 @@ const portfolioProducts: DeveloperTool[] = [
     },
     license: "Source available",
   },
+];
+
+export const developerTools: DeveloperTool[] = [
   {
     id: "media-batch-converter",
     name: "Media Batch Converter",
@@ -332,10 +417,3 @@ const portfolioProducts: DeveloperTool[] = [
     license: "MIT",
   },
 ];
-
-export const productivityApps = portfolioProducts.filter(
-  (item) => item.id === "planora",
-);
-export const developerTools = portfolioProducts.filter(
-  (item) => item.id !== "planora",
-);
