@@ -58,6 +58,54 @@ export const productivityApps: DeveloperTool[] = [
         }
       },
       {
+        "src": "/projects/lexora/15-verbs-session-setup-desktop-light-es.webp",
+        "aspectRatio": "1142 / 1076",
+        "label": {
+          "en": "Set up a Verbs review",
+          "es": "Preparar un repaso de Verbs"
+        },
+        "caption": {
+          "en": "Review setup with only the Verbs deck selected",
+          "es": "Preparación del repaso con el mazo Verbs como única selección"
+        }
+      },
+      {
+        "src": "/projects/lexora/16-verbs-review-card-desktop-light-es.webp",
+        "aspectRatio": "1440 / 1034",
+        "label": {
+          "en": "Verbs review card",
+          "es": "Tarjeta de repaso de Verbs"
+        },
+        "caption": {
+          "en": "Active recall prompt before Lexora reveals the English verb",
+          "es": "Tarjeta de recuperación activa antes de que Lexora revele el verbo en inglés"
+        }
+      },
+      {
+        "src": "/projects/lexora/17-verbs-review-answer-desktop-light-es.webp",
+        "aspectRatio": "1410 / 1394",
+        "label": {
+          "en": "Answer and review intervals",
+          "es": "Respuesta e intervalos de repaso"
+        },
+        "caption": {
+          "en": "Revealed answer with pronunciation and the four FSRS ratings and estimated intervals",
+          "es": "Respuesta revelada con pronunciación, las cuatro valoraciones FSRS y sus intervalos estimados"
+        }
+      },
+      {
+        "src": "/projects/lexora/18-verbs-statistics-desktop-light-es.webp",
+        "aspectRatio": "1410 / 1400",
+        "label": {
+          "en": "Verbs statistics",
+          "es": "Estadísticas de Verbs"
+        },
+        "caption": {
+          "en": "Verbs deck statistics for the last 30 days, including reviews, observed recall and rating distribution",
+          "es": "Estadísticas del mazo Verbs de los últimos 30 días con repasos, recuerdo observado y distribución de valoraciones"
+        }
+      },
+      {
         "src": "/projects/lexora/02-study-guide-mobile-light-es.webp",
         "aspectRatio": "390 / 568",
         "label": {
@@ -106,8 +154,8 @@ export const productivityApps: DeveloperTool[] = [
         }
       },
       {
-        "src": "/projects/lexora/07-demo-results-desktop-light-en.webp",
-        "aspectRatio": "1440 / 1140",
+        "src": "/projects/lexora/07-demo-results-3-of-3-desktop-light-en.webp",
+        "aspectRatio": "1410 / 955",
         "label": {
           "en": "Demo: results",
           "es": "Demo: resultados"
