@@ -24,13 +24,7 @@ export function FlagshipCard({ project }: { project: Project }) {
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         {/* Content */}
         <div className="p-7 sm:p-9">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-label text-accent">
-              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-              {t.projects.flagship}
-            </p>
-            <ProjectBadges project={project} />
-          </div>
+          <ProjectBadges project={project} />
 
           <div className="mt-4">
             <p className="font-mono text-[0.72rem] uppercase tracking-label text-muted">
