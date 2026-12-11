@@ -25,10 +25,11 @@ export function FlagshipCard({ project }: { project: Project }) {
         {/* Content */}
         <div className="p-7 sm:p-9">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-label text-accent">
-              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-              {t.projects.flagship}
-            </p>
+            {/* Preserve the badge row's wrapping after removing the label. */}
+            <span
+              aria-hidden="true"
+              className={`h-[1.08rem] font-mono text-[0.72rem] ${locale === "es" ? "w-[calc(18ch+2.52em+0.875rem)]" : "w-[calc(16ch+2.24em+0.875rem)]"}`}
+            />
             <ProjectBadges project={project} />
           </div>
 

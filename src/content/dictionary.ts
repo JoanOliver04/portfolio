@@ -68,7 +68,6 @@ const en = {
     aiTitle: "Data and applied AI",
     aiLead:
       "A focus on full-stack engineering, data and applied AI — plus the foundation I built along the way.",
-    flagship: "Flagship project",
     problem: "The problem",
     product: "What it does",
     engineering: "Engineering",
@@ -221,7 +220,6 @@ const es: Dictionary = {
     aiTitle: "Datos e IA aplicada",
     aiLead:
       "Con foco en ingeniería full-stack, datos e IA aplicada — y la base que construí por el camino.",
-    flagship: "Proyecto principal",
     problem: "El problema",
     product: "Qué hace",
     engineering: "Ingeniería",
