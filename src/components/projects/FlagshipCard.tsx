@@ -24,19 +24,14 @@ export function FlagshipCard({ project }: { project: Project }) {
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         {/* Content */}
         <div className="p-7 sm:p-9">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Preserve the badge row's wrapping after removing the label. */}
-            <span
-              aria-hidden="true"
-              className={`h-[1.08rem] font-mono text-[0.72rem] ${locale === "es" ? "w-[calc(18ch+2.52em+0.875rem)]" : "w-[calc(16ch+2.24em+0.875rem)]"}`}
-            />
-            <ProjectBadges project={project} />
-          </div>
-
-          <div className="mt-4">
-            <p className="font-mono text-[0.72rem] uppercase tracking-label text-muted">
+          <header className="flex flex-wrap items-start justify-between gap-3">
+            <p className={`font-mono text-[0.72rem] uppercase tracking-label text-accent ${locale === "es" ? "w-[calc(18ch+2.52em+0.875rem)]" : "w-[calc(16ch+2.24em+0.875rem)]"}`}>
               {categoryLabel(project.category, locale)}
             </p>
+            <ProjectBadges project={project} />
+          </header>
+
+          <div className="mt-4 pt-[1.08rem]">
             <h3 id={`${project.id}-title`} className="mt-2 font-display text-3xl font-semibold tracking-tight text-text sm:text-4xl">
               {project.name}
             </h3>
