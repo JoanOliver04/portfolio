@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import { dictionary } from "@/content/dictionary";
 import { site } from "@/content/site";
 import { productivityApps } from "@/content/developerTools";
 import { Container, ArrowIcon } from "@/components/ui/primitives";
@@ -12,6 +13,8 @@ const lexora = productivityApps.find(app => app.id === "lexora")!;
 
 function BrightonTicket() {
   const { t, locale, ready } = useI18n();
+  const studyLocale = locale === "es" ? "en" : "es";
+  const card = dictionary[studyLocale].hero;
   const [revealed, setRevealed] = useState(false);
 
   return (
@@ -26,10 +29,10 @@ function BrightonTicket() {
             <div aria-live="polite" aria-atomic="true" className="vocab">
               {revealed ? (
                 <div key="answer" className="meaning">
-                  {t.hero.meaning}
-                  <span lang="en">“A return ticket to Brighton, please.”</span>
+                  {t.hero.ticketTerm}
+                  <span lang={studyLocale}>{card.ticketExample}</span>
                 </div>
-              ) : <span key="prompt" lang="en">a return ticket</span>}
+              ) : <span key="prompt" lang={studyLocale}>{card.ticketTerm}</span>}
             </div>
             <button className="action flip" type="button" onClick={() => setRevealed(!revealed)}
               aria-expanded={revealed} disabled={!ready}>

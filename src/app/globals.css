@@ -134,6 +134,10 @@ a, button { transition: color .18s, background-color .18s, border-color .18s, tr
 .route { font-size: clamp(.85rem, 3cqw, 1rem); display: flex; align-items: center; color: #486166; font-weight: 700; gap: .45rem; }
 .route svg, .stub svg { color: #a83c10; }
 .vocab { font: clamp(1.88rem, 8.3cqw, 2.85rem)/1.1 Georgia, serif; letter-spacing: -.035em; min-height: 1.82em; display: flex; align-items: center; }
+.vocab > span[lang="es"] { font-size: 6.25cqw; text-wrap: balance; }
+/* Reserve space for a two-line Spanish example so the button stays put. */
+html[lang="en"] .vocab { min-height: 5.625rem; }
+.meaning span[lang="es"] { text-wrap: balance; }
 .meaning { padding-block: .6rem; font-size: clamp(1.16rem, 4.75cqw, 1.65rem); line-height: 1.1; letter-spacing: -.025em; }
 .meaning span { display: block; font-size: clamp(.875rem, 2.9cqw, 1rem); font-style: italic; letter-spacing: 0; margin-top: .35rem; }
 .flip { padding: .68rem 1.15rem; min-height: 2.88rem; font-size: 1rem; background: #102e35; color: #fff9ec; }
@@ -164,6 +168,7 @@ a, button { transition: color .18s, background-color .18s, border-color .18s, tr
   .route { gap: .15rem; }
   .flip { font-size: .94rem; min-height: 2.75rem; padding: .55rem .95rem; }
   .vocab { min-height: 2.42em; }
+  .vocab > span[lang="es"] { font-size: clamp(1.55rem, 8.3cqw, 2rem); }
 }
 @media (min-width: 52rem) and (max-width: 55rem) {
   .intro-links { gap: .6rem; }

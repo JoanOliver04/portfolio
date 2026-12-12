@@ -178,12 +178,23 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     }
   }));
 
-  test(device + " Lexora language labels and personal English level", () => visit("/es", async page => {
-    for (const [locale, language] of [["es", "Inglés"], ["en", "English"]]) {
+  test(device + " Lexora teaches the other language and retains the personal English level", () => visit("/es", async page => {
+    const terms = { es: "un billete de ida y vuelta", en: "a return ticket" };
+    for (const [locale, study, language] of [["es", "en", "Inglés"], ["en", "es", "Spanish"]]) {
       if (locale === "en") await page.goto(base + "/en");
       const sample = page.locator("figure.sample");
       await sample.locator(".flip:enabled").waitFor();
       assert.equal(await sample.locator("figcaption > span").textContent(), language);
+      const prompt = sample.locator(".vocab > span");
+      assert.equal(await prompt.getAttribute("lang"), study);
+      assert.equal(await prompt.innerText(), terms[study]);
+      await sample.locator(".flip").tap();
+      const answer = sample.locator(".meaning");
+      assert.equal(await answer.evaluate(el => el.firstChild.textContent), terms[locale]);
+      assert.equal(await answer.locator("span").getAttribute("lang"), study);
+      assert.match(await answer.locator("span").innerText(), study === "es" ? /a Brighton, por favor/ : /to Brighton, please/);
+      await sample.locator(".flip").tap();
+      assert.equal(await prompt.innerText(), terms[study]);
       assert.doesNotMatch(await sample.textContent(), /\bB1\b/i);
       assert.match(await page.locator("#education").innerText(), /\bB1\b/);
       assert.match(await sample.locator("a[target]").getAttribute("href"), new RegExp("/" + locale + "/demo$"));
