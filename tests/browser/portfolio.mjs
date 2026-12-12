@@ -161,6 +161,9 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
       await picker.waitFor();
       assert.equal(await picker.locator("option").count(), counts[i]);
       assert.equal(await page.locator("article:visible").count(), 1);
+      const next = card.locator(".next-case");
+      assert.equal(await next.getAttribute("href"), "#" + names[(i + 1) % names.length]);
+      await next.locator("img").evaluate(img => img.decode());
       await card.locator(".gallery-frame img").evaluate(img => img.decode());
       assert.equal(await card.locator(".tour button").count(), 3);
       await card.locator(".tour button").last().click();
@@ -173,6 +176,66 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
       await card.locator("a[href^='#index-']").click();
       await links.nth(i).waitFor();
     }
+  }));
+
+  test(device + " Lexora language labels and personal English level", () => visit("/es", async page => {
+    for (const [locale, language] of [["es", "Inglés"], ["en", "English"]]) {
+      if (locale === "en") await page.goto(base + "/en");
+      const sample = page.locator("figure.sample");
+      await sample.locator(".flip:enabled").waitFor();
+      assert.equal(await sample.locator("figcaption > span").textContent(), language);
+      assert.doesNotMatch(await sample.textContent(), /\bB1\b/i);
+      assert.match(await page.locator("#education").innerText(), /\bB1\b/);
+      assert.match(await sample.locator("a[target]").getAttribute("href"), new RegExp("/" + locale + "/demo$"));
+    }
+  }));
+
+  test(device + " share a case and continue to the next project", () => visit("/es?source=example#lexora", async page => {
+    // Stub clipboard access so the suite never overwrites a user's clipboard.
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+        writeText: async text => { window.copiedUrl = text; },
+      } });
+    });
+    const copy = page.locator("#lexora .project-share button");
+    await copy.tap();
+    await page.getByText("Enlace copiado", {exact: true}).waitFor();
+    assert.equal(await page.evaluate(() => window.copiedUrl), "https://joan-portfolio-alpha.vercel.app/es#lexora");
+    await page.locator("#lexora .next-case").tap();
+    await page.waitForURL("**#planora");
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+    await page.locator("#planora .project-share button").tap();
+    const fallback = page.locator("#planora .project-share input");
+    await fallback.waitFor();
+    assert.equal(await fallback.inputValue(), "https://joan-portfolio-alpha.vercel.app/es#planora");
+    assert.ok(await fallback.evaluate(el => el.selectionEnd - el.selectionStart === el.value.length));
+  }));
+
+  test(device + " touch gestures change full-screen images only when unzoomed", () => visit("/en#gallery-lexora", async page => {
+    const viewer = page.locator("dialog[open]");
+    const frame = viewer.locator(".viewer-image");
+    const picker = viewer.locator("select");
+    await frame.waitFor();
+    const initial = Number(await picker.inputValue());
+    const swipe = async (x, y) => frame.evaluate((el, [x, y]) => {
+      const touch = (type, touches, changedTouches) => {
+        const event = new Event(type, {bubbles: true});
+        Object.assign(event, { touches, changedTouches });
+        el.dispatchEvent(event);
+      };
+      touch("touchstart", [{ clientX: 180, clientY: 400 }], []);
+      touch("touchend", [], [{ clientX: x, clientY: y }]);
+    }, [x, y]);
+    await swipe(110, 150);
+    assert.equal(Number(await picker.inputValue()), initial);
+    await swipe(75, 405);
+    assert.equal(Number(await picker.inputValue()), initial + 1);
+    await swipe(285, 395);
+    assert.equal(Number(await picker.inputValue()), initial);
+    await viewer.getByRole("button", { name: "Zoom in" }).tap();
+    await viewer.locator(".zoomed").waitFor();
+    await swipe(75, 405);
+    assert.equal(Number(await picker.inputValue()), initial);
   }));
 
   test(device + " sample, downloads, theme and calculator", () => visit("/es", async page => {

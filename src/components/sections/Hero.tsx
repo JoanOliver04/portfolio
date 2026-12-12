@@ -36,7 +36,8 @@ function BrightonTicket() {
               {revealed ? t.hero.again : t.hero.reveal}<ArrowIcon className={revealed ? "-rotate-90" : "rotate-90"} />
             </button>
           </div>
-          <div className="stub" aria-hidden="true">B1
+          <div className="stub" aria-hidden="true">
+            <span className="ticket-bars" />
             <svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M1 10h30L22 1M31 10l-9 9M33 28H3l9 9M3 28l9-9" />
             </svg>

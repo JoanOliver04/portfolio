@@ -141,7 +141,13 @@ a, button { transition: color .18s, background-color .18s, border-color .18s, tr
 .flip:focus-visible { outline-color: #a83c10; }
 .stub {
   position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-  font: 700 clamp(1.18rem, 4.6cqw, 1.55rem)/1 var(--font-display); padding: 5.25cqw 0;
+  padding: 5.25cqw 0;
+}
+.ticket-bars {
+  width: 56%; height: clamp(.88rem, 3.25cqw, 1.23rem);
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px,
+    currentColor 4px 5px, transparent 5px 7px, currentColor 7px 10px, transparent 10px 12px,
+    currentColor 12px 13px, transparent 13px 15px);
 }
 .stub::before { content: ""; position: absolute; inset: .95rem auto .95rem 0; border-left: 1.5px dashed #bbaf99; }
 .stub::after { content: ""; width: clamp(1.18rem, 4.4cqw, 1.65rem); aspect-ratio: 1; background: #ff7038; border-radius: 50%; }
@@ -245,7 +251,30 @@ a, button { transition: color .18s, background-color .18s, border-color .18s, tr
 .case-note p { font-size: 1.2rem; }
 .case-note h3 + p, .case-note .text-link { margin-top: 1rem; }
 .technical { padding-block: 1.4rem 2rem; font-size: 1.1rem; }
-.technical summary { cursor: pointer; font-size: 1.2rem; font-weight: bold; padding-block: .7rem; color: rgb(var(--accent)); }
+.technical summary { display: flex; align-items: center; gap: .75rem; width: fit-content; cursor: pointer; font-size: 1.2rem; font-weight: bold; padding-block: .7rem; color: rgb(var(--accent)); }
+.technical summary::-webkit-details-marker { display: none; }
+.technical summary::after {
+  content: ""; width: .56em; height: .56em; flex: none; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: translateY(-.1em) rotate(45deg);
+}
+.technical[open] summary::after { transform: translateY(.15em) rotate(225deg); }
+.case-end {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem;
+  padding-block: 1.5rem; border-block: 1px solid rgb(var(--border)); flex-wrap: wrap;
+}
+.project-share { max-width: 100%; }
+.project-share .text-link { gap: .55rem; }
+.project-share label { display: block; font-size: .94rem; color: rgb(var(--muted)); }
+.project-share input {
+  display: block; width: min(100%, 28rem); padding: .6rem; font-size: 1rem; color: rgb(var(--text));
+  background: rgb(var(--surface)); border: 1px solid rgb(var(--muted)); border-radius: .4rem;
+}
+.next-case { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+.next-case img { object-fit: cover; width: 6.25rem; height: 4rem; border: 1px solid rgb(var(--border)); border-radius: .44rem; }
+.next-case span { color: rgb(var(--muted)); line-height: 1.32; }
+.next-case strong { display: block; font-size: 1.32rem; letter-spacing: -.025em; color: rgb(var(--text)); }
+.next-case svg { color: rgb(var(--accent)); width: 1.8rem; height: 1.8rem; }
+.next-case:is(:hover, :focus-visible) strong { color: rgb(var(--accent)); }
 .technical p, .technical ul { max-width: 46rem; margin-block: 1rem; }
 .technical ul { list-style: disc; padding-left: 1.2rem; }
 .technical li { margin-bottom: .6rem; }
@@ -308,6 +337,7 @@ a, button { transition: color .18s, background-color .18s, border-color .18s, tr
 .capture-viewer button:hover { background: #396167; }
 .capture-viewer :focus-visible { outline-color: white; }
 .viewer-image { min-width: 0; min-height: 0; flex: 1; overflow: auto; }
+.viewer-image:not(.zoomed) { touch-action: pan-y pinch-zoom; }
 .viewer-image img { object-fit: contain; width: 100%; height: 100%; }
 .viewer-image.zoomed img { max-width: none; min-width: 100%; width: max(75rem,150vw); height: auto; }
 .capture-viewer select { max-width: min(36rem, 100%); margin-inline: auto; background-color: #102e35; color: white; border-color: #7c9a9e; }
@@ -337,6 +367,11 @@ html:has(.capture-viewer[open]) { overflow: hidden; }
   .index-copy svg { width: 1.38rem; height: 1.38rem; }
   .index-copy span { font-size: 1rem; line-height: 1.25; text-wrap: pretty; }
   .case-nav a:last-child { display: none; }
+  .case-end { row-gap: 1rem; padding: 1rem 0 1.5rem; }
+  .next-case { width: 100%; gap: .85rem; }
+  .next-case img { width: 25%; height: auto; aspect-ratio: 1.34; }
+  .next-case strong { font-size: 1.2rem; }
+  .next-case svg { margin-left: auto; }
   .case-links { gap: .55rem 1rem; }
   .case-links .action { font-size: 1rem; padding: .8rem .9rem; }
   .case-links .text-link, .gallery-controls .text-link { font-size: .96rem; }

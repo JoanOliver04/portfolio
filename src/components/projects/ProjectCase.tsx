@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { site } from "@/content/site";
 import { cases } from "@/content/cases";
 import type { Project, DeveloperTool } from "@/types";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -29,10 +31,51 @@ function FitFlow() {
 
 type Entry = Project | DeveloperTool;
 
+function CopyProjectLink({ id }: { id: string }) {
+  const { t, locale } = useI18n();
+  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const input = useRef<HTMLInputElement>(null);
+  const url = new URL("/" + locale + "#" + id, site.url).href;
+
+  useEffect(() => {
+    if (status === "manual") input.current?.select();
+    if (status !== "copied") return;
+    const timeout = window.setTimeout(() => setStatus("idle"), 2500);
+    return () => window.clearTimeout(timeout);
+  }, [status]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+    }
+  }
+
+  return (
+    <div className="project-share">
+      <button type="button" className="text-link" onClick={copy}>
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l4-4a4.5 4.5 0 0 0-6.4-6.4l-2.2 2.2M14 10.5a4.5 4.5 0 0 0-6.4 0l-4 4a4.5 4.5 0 0 0 6.4 6.4l2.2-2.2" />
+        </svg>
+        <span aria-live="polite">{status === "copied" ? t.projects.linkCopied : t.projects.copyLink}</span>
+      </button>
+      {status === "manual" && (
+        <label>{t.projects.selectLink}
+          <input ref={input} readOnly value={url} onFocus={event => event.currentTarget.select()} />
+        </label>
+      )}
+    </div>
+  );
+}
+
 export function ProjectCase({ project, active, next }: { project: Entry; active: boolean; next: Entry }) {
   const { t, locale } = useI18n();
   const { id, images } = project;
   const story = cases[id];
+  const nextCover = next.images?.[0]?.thumbnail?.replace("/project-covers/", "/project-previews/");
   const tool = "repositoryUrl" in project ? project : null;
   const app = "github" in project ? project : null;
   const wide = app?.wide;
@@ -93,6 +136,14 @@ export function ProjectCase({ project, active, next }: { project: Entry; active:
           {app?.note && <p>{app.note[locale]}</p>}
           {tool?.license === "MIT" && <p>{locale === "es" ? "Licencia MIT" : "MIT license"}</p>}
         </details>
+        <div className="case-end">
+          {active && <CopyProjectLink id={id} />}
+          <a className="next-case" href={"#" + next.id}>
+            {nextCover && <Image src={nextCover} alt="" width={100} height={64} />}
+            <span>{t.projects.next}<strong>{next.name}</strong></span>
+            <ArrowIcon />
+          </a>
+        </div>
       </Container>
     </article>
   );

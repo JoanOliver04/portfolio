@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type TouchEvent } from "react";
 import Image from "next/image";
 import type { ProjectImage } from "@/types";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -28,6 +28,7 @@ export function ProjectGallery({
   const [viewerOpen, setViewerOpen] = useState(false);
   const closing = useRef(false);
   const returnPoint = useRef({ url: "", top: 0 });
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const viewerHash = `#gallery-${projectId}`;
   useEffect(() => {
     let restoreFrame = 0;
@@ -89,9 +90,29 @@ export function ProjectGallery({
     [count],
   );
 
+  function startSwipe(event: TouchEvent<HTMLDivElement>) {
+    const touch = event.touches[0];
+    // Leave the screen edges to native back/forward gestures and zoom to the browser.
+    swipe.current = !zoom && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) <= 1 &&
+      touch.clientX > 24 && touch.clientX < window.innerWidth - 24
+      ? { x: touch.clientX, y: touch.clientY } : null;
+  }
+
+  function endSwipe(event: TouchEvent<HTMLDivElement>) {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start || zoom || event.touches.length) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      go(index + (dx < 0 ? 1 : -1));
+    }
+  }
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!ready || e.target instanceof HTMLSelectElement) return;
-    if (zoom) return;
+    if (zoom || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();
       go(index - 1);
@@ -100,7 +121,6 @@ export function ProjectGallery({
       go(index + 1);
     }
   };
-
 
   if (!count) return null;
   const current = images[index];
@@ -160,7 +180,8 @@ export function ProjectGallery({
           </button>
         </div>
         {viewerOpen && (
-          <div className={zoom ? "viewer-image zoomed" : "viewer-image"} key={current.src} tabIndex={zoom ? 0 : undefined}>
+          <div className={zoom ? "viewer-image zoomed" : "viewer-image"} key={current.src} tabIndex={zoom ? 0 : undefined}
+            onTouchStart={startSwipe} onTouchEnd={endSwipe} onTouchCancel={() => { swipe.current = null; }}>
             <Image src={current.src} alt={current.caption[locale]} width={1440} height={900} loading="eager" />
           </div>
         )}
