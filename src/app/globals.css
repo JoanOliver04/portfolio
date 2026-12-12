@@ -83,7 +83,8 @@ a, button { transition: color .18s, background-color .18s, border-color .18s, tr
 .site-header :is(a,button):hover, .credentials a:hover h3, .sample a:hover { color: rgb(var(--accent)); }
 .nav-contact { margin-left: clamp(.8rem, 4.5vw, 4rem); }
 .lang-active { text-decoration: underline rgb(var(--accent)) 2px; text-underline-offset: .4rem; }
-.lang-toggle span:last-child { color: rgb(var(--muted)); }
+.languages { display: inline-flex; align-items: center; gap: .25rem; font-size: 1rem; font-weight: 700; }
+.lang-toggle { color: rgb(var(--muted)); }
 .monogram circle:last-child { transition: transform .24s; transform-origin: 48px 18px; }
 .monogram:hover circle:last-child { transform: scale(1.35); }
 @media (min-width: 55rem) { .site-header .compact-navigation { display: none; } }

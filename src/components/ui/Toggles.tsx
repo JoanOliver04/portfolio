@@ -21,29 +21,31 @@ export function LanguageToggle({ className }: { className?: string }) {
   }, []);
 
   return (
-    <a
-      href={path + suffix}
-      hrefLang={next.toLowerCase()}
-      onClick={(event) => {
-        // An explicit deep link is stable even during viewport or scroll restoration.
-        if (location.hash) {
-          event.currentTarget.href = path + location.search + location.hash;
-          return;
-        }
-        const top = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
-        const project = Array.from(document.querySelectorAll("article[id]")).find(article => {
-          const bounds = article.getBoundingClientRect();
-          return bounds.top < innerHeight / 2 && bounds.bottom > top;
-        });
-        const hash = project ? "#" + project.id : "";
-        event.currentTarget.href = path + location.search + hash;
-      }}
-      aria-label={`${locale.toUpperCase()} ${next} · ${t.a11y.language}`}
-      className={cn(controlClass, "lang-toggle", className)}
-    >
-      <span aria-hidden="true" className="lang-active">{locale.toUpperCase()}</span>
-      <span aria-hidden="true">{next}</span>
-    </a>
+    <span className="languages">
+      <span className="lang-active" aria-current="true">{locale.toUpperCase()}</span>
+      <a
+        href={path + suffix}
+        hrefLang={next.toLowerCase()}
+        onClick={(event) => {
+          // An explicit deep link is stable even during viewport or scroll restoration.
+          if (location.hash) {
+            event.currentTarget.href = path + location.search + location.hash;
+            return;
+          }
+          const top = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+          const project = Array.from(document.querySelectorAll("article[id]")).find(article => {
+            const bounds = article.getBoundingClientRect();
+            return bounds.top < innerHeight / 2 && bounds.bottom > top;
+          });
+          const hash = project ? "#" + project.id : "";
+          event.currentTarget.href = path + location.search + hash;
+        }}
+        aria-label={`${next} · ${t.a11y.language}`}
+        className={cn(controlClass, "lang-toggle", className)}
+      >
+        {next}
+      </a>
+    </span>
   );
 }
 

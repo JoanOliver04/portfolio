@@ -121,6 +121,11 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
   test(device + " language switch keeps the linked project in a desktop grid", () => visit("/en#data-detective", async page => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.locator("#data-detective").evaluate(el => el.scrollIntoView());
+    const activeLanguage = page.locator(".lang-active");
+    await activeLanguage.waitFor();
+    assert.equal(await activeLanguage.innerText(), "EN");
+    assert.equal(await activeLanguage.evaluate(el => el.closest("a")), null);
+    assert.equal(await page.locator("a.lang-toggle").innerText(), "ES");
     await page.locator("header.site-header").getByRole("link", { name: "Switch language to Spanish" }).click();
     await page.waitForURL("**/es#data-detective");
   }));
