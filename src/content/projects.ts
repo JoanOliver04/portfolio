@@ -8,7 +8,10 @@ export const projects: Project[] = [
   {
     id: "data-fuel",
     name: "Data Fuel",
-    indexSummary: { en: "Fuel prices and driving costs", es: "Precios y coste del trayecto" },
+    indexSummary: {
+      en: "Find the cheapest place to refuel, including the drive.",
+      es: "Encuentra dónde repostar más barato contando el trayecto.",
+    },
     category: "ai",
     wide: true,
     repoType: "source",
@@ -158,7 +161,10 @@ export const projects: Project[] = [
   {
     id: "fitprompt",
     name: "FitPrompt",
-    indexSummary: { en: "Training and nutrition with AI", es: "Entrenamiento y nutrición con IA" },
+    indexSummary: {
+      en: "Create personalised workout and meal plans with AI.",
+      es: "Crea rutinas de ejercicio y menús a medida con IA.",
+    },
     category: "ai",
     wide: true,
     repoType: "source",
@@ -366,7 +372,10 @@ export const projects: Project[] = [
   {
     id: "data-detective",
     name: "Data Detective",
-    indexSummary: { en: "Air quality during city events", es: "Calidad del aire durante eventos" },
+    indexSummary: {
+      en: "Compare traffic and air pollution at events in Valencia.",
+      es: "Compara tráfico y contaminación en eventos de Valencia.",
+    },
     category: "ai",
     repoType: "source",
     github: "https://github.com/JoanOliver04/Data_Detective",
@@ -516,7 +525,10 @@ export const projects: Project[] = [
   {
     id: "minigame-hub",
     name: "Mini-Game Hub",
-    indexSummary: { en: "Arcade games and private rooms", es: "Juegos arcade y salas privadas" },
+    indexSummary: {
+      en: "Play 37 browser games solo or challenge a friend.",
+      es: "Juega a 37 minijuegos en solitario o reta a un amigo.",
+    },
     category: "ai",
     repoType: "source",
     github: "https://github.com/JoanOliver04/minigame-hub",
@@ -684,7 +696,10 @@ export const projects: Project[] = [
   {
     id: "book-piece",
     name: "Book Piece",
-    indexSummary: { en: "Bookshop and reading journal", es: "Librería y diario de lectura" },
+    indexSummary: {
+      en: "Buy books and track your reading in a journal.",
+      es: "Compra libros y registra tus lecturas en un diario.",
+    },
     category: "web",
     repoType: "showcase",
     github: "https://github.com/JoanOliver04/book-piece-showcase",
@@ -829,7 +844,10 @@ export const projects: Project[] = [
   {
     id: "brain-craft",
     name: "Brain Craft",
-    indexSummary: { en: "A turn-based trivia RPG", es: "Un RPG de preguntas por turnos" },
+    indexSummary: {
+      en: "Win trivia battles and level up your character.",
+      es: "Gana duelos de preguntas y mejora tu personaje.",
+    },
     category: "multiplatform",
     repoType: "showcase",
     github: "https://github.com/JoanOliver04/brain-craft-showcase",
