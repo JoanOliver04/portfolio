@@ -8,7 +8,10 @@ export const productivityApps: DeveloperTool[] = [
   {
     id: "lexora",
     name: "Lexora",
-    indexSummary: { en: "Language study with spaced repetition", es: "Idiomas con repetición espaciada" },
+    indexSummary: {
+      en: "Learn languages with flashcards and spaced repetition.",
+      es: "Estudia idiomas con tarjetas y repasos espaciados.",
+    },
     description: {
       en: "I built Lexora to study English with my own material. I use it to organise vocabulary, grammar and phrases into decks and review them throughout the week.",
       es: "Creé Lexora para estudiar inglés con mi propio material. La uso para organizar vocabulario, gramática y frases en mazos y repasarlos durante la semana.",
@@ -270,7 +273,10 @@ export const productivityApps: DeveloperTool[] = [
   {
     id: "planora",
     name: "Planora",
-    indexSummary: { en: "Weekly planning and focus", es: "Planificación semanal y enfoque" },
+    indexSummary: {
+      en: "Plan your week with tasks, appointments and habits.",
+      es: "Organiza tu semana con tareas, citas y hábitos.",
+    },
     description: {
       en: "A planner I built from scratch to organise my week. I use it every day to plan tasks around appointments, keep up with habits and set aside time to focus.",
       es: "Un planificador que construí desde cero para organizar mi semana. Lo uso cada día para repartir tareas entre citas, mantener hábitos y reservar tiempo de concentración.",
@@ -497,7 +503,10 @@ export const developerTools: DeveloperTool[] = [
   {
     id: "media-batch-converter",
     name: "Media Batch Converter",
-    indexSummary: { en: "Batch file conversion", es: "Conversión de archivos por lotes" },
+    indexSummary: {
+      en: "Batch convert images, audio, videos and documents.",
+      es: "Convierte imágenes, audio, vídeos y documentos por lotes.",
+    },
     icon: "/projects/media-batch-converter/app-icon.png",
     description: {
       en: "Open-source desktop tool for converting images, audio, video and documents in batches. It helps shrink game assets such as sprites, soundtracks and cutscenes with presets tailored to each type of file.",
