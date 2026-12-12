@@ -1,21 +1,24 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { Project } from "@/types";
 import { useI18n } from "@/i18n/I18nProvider";
 import { TechTag, MetricPill } from "@/components/ui/primitives";
 import { DemoLink, ProjectBadges, RepoLink, categoryLabel } from "@/components/projects/ProjectCard";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectIndexReturn } from "@/components/projects/ProjectIndex";
-import { FuelComparison } from "@/components/projects/FuelComparison";
 import { ProjectHighlights } from "@/components/projects/ProjectHighlights";
 
-/**
- * The flagship gets a wide, two-column feature block and the strongest
- * hierarchy on the page. The visual reinforces Data Fuel's core insight:
- * the cheapest station per litre is often NOT the cheapest by total cost.
- */
-export function FlagshipCard({ project }: { project: Project }) {
+export function WideProjectCard({ project, sideContent }: { project: Project; sideContent?: ReactNode }) {
   const { locale, t } = useI18n();
+  const engineering = (
+    <div>
+      <span className="font-mono text-[0.68rem] uppercase tracking-label text-muted">
+        {t.projects.engineering}
+      </span>
+      <ProjectHighlights items={project.highlights[locale]} className="mt-2.5 text-sm" />
+    </div>
+  );
 
   return (
     <article id={project.id} tabIndex={-1} aria-labelledby={`${project.id}-title`} className="relative scroll-mt-24 overflow-hidden rounded-xl border border-border bg-surface ring-1 ring-accent/15">
@@ -55,12 +58,7 @@ export function FlagshipCard({ project }: { project: Project }) {
             </div>
           </div>
 
-          <div className="mt-6">
-            <span className="font-mono text-[0.68rem] uppercase tracking-label text-muted">
-              {t.projects.engineering}
-            </span>
-            <ProjectHighlights items={project.highlights[locale]} className="mt-2.5 text-sm" />
-          </div>
+          {sideContent ? <div className="mt-6">{engineering}</div> : null}
 
           {project.metrics ? (
             <div className="mt-6 flex flex-wrap gap-2">
@@ -81,9 +79,8 @@ export function FlagshipCard({ project }: { project: Project }) {
           </div>
         </div>
 
-        {/* Visual */}
         <div className="border-t border-border bg-surface-2/50 p-7 sm:p-9 lg:border-l lg:border-t-0">
-          <FuelComparison />
+          {sideContent ?? engineering}
         </div>
       </div>
 

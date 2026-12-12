@@ -2,8 +2,7 @@ import type { Project } from "@/types";
 
 /**
  * Every claim here is drawn from each project's own README. Metrics are only
- * included where the repository documents them. Priority order is intentional:
- * Data Fuel leads as the flagship case study.
+ * included where the repository documents them. Projects are listed in display order.
  */
 export const projects: Project[] = [
   {
@@ -11,7 +10,7 @@ export const projects: Project[] = [
     name: "Data Fuel",
     indexSummary: { en: "Fuel prices and driving costs", es: "Precios y coste del trayecto" },
     category: "ai",
-    flagship: true,
+    wide: true,
     repoType: "source",
     github: "https://github.com/JoanOliver04/Data_Fuel",
     badge: { en: "Source available", es: "Código disponible" },
@@ -161,6 +160,7 @@ export const projects: Project[] = [
     name: "FitPrompt",
     indexSummary: { en: "Training and nutrition with AI", es: "Entrenamiento y nutrición con IA" },
     category: "ai",
+    wide: true,
     repoType: "source",
     github: "https://github.com/JoanOliver04/FitPrompt",
     badge: { en: "Source available", es: "Código disponible" },

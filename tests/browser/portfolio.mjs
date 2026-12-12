@@ -113,4 +113,34 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     await page.locator("header.site-header").getByRole("link", { name: "Switch language to Spanish" }).click();
     await page.waitForURL("**/es#data-detective");
   }));
+
+  test(device + " wide project cards and responsive grid", () => visit("/en#fitprompt", async page => {
+    const getLayout = () => page.evaluate(() => ["data-fuel", "fitprompt", "data-detective", "minigame-hub"].map((id) => {
+      const card = document.getElementById(id);
+      const { x, y, width, bottom, right } = card.getBoundingClientRect();
+      const galleryWidth = card.querySelector("picture img").getBoundingClientRect().width;
+      return { x, y, width, bottom, right, galleryWidth, overflow: card.scrollWidth - card.clientWidth };
+    }));
+
+    const mobile = await getLayout();
+    for (const [index, card] of mobile.entries()) {
+      assert.equal(card.x, mobile[0].x);
+      assert.equal(card.width, mobile[0].width);
+      assert.ok(card.overflow <= 1);
+      if (index > 0) assert.ok(card.y > mobile[index - 1].bottom);
+    }
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const [dataFuel, fitPrompt, dataDetective, miniGameHub] = await getLayout();
+    assert.equal(fitPrompt.x, dataFuel.x);
+    assert.equal(fitPrompt.width, dataFuel.width);
+    assert.equal(fitPrompt.galleryWidth, dataFuel.galleryWidth);
+    assert.ok(fitPrompt.y > dataFuel.bottom);
+    assert.ok(dataDetective.y > fitPrompt.bottom);
+    assert.equal(dataDetective.y, miniGameHub.y);
+    assert.equal(dataDetective.width, miniGameHub.width);
+    assert.ok(dataDetective.right < miniGameHub.x);
+    assert.equal(dataDetective.x, dataFuel.x);
+    assert.equal(miniGameHub.right, dataFuel.right);
+  }));
 }

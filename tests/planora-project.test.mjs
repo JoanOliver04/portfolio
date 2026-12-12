@@ -47,7 +47,7 @@ test("Productivity apps lead the Projects section before the AI list", async () 
   assert.match(projectsSection, /id="productivity-apps"/);
   assert.match(projectsSection, /<ProductivityApps \/>/);
   assert.ok(projectsSection.indexOf("<ProductivityApps />") < projectsSection.indexOf("aiTitle"));
-  assert.ok(projectsSection.indexOf("aiTitle") < projectsSection.indexOf("<FlagshipCard"));
+  assert.ok(projectsSection.indexOf("aiTitle") < projectsSection.indexOf("<WideProjectCard"));
   assert.ok(page.indexOf("<Projects />") < page.indexOf("<DeveloperTools />"));
   assert.doesNotMatch(page, /<ProductivityApps \/>/);
 });
