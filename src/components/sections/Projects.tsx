@@ -6,15 +6,15 @@ import { productivityApps } from "@/content/developerTools";
 import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
-import { FlagshipCard } from "@/components/projects/FlagshipCard";
+import { FuelComparison } from "@/components/projects/FuelComparison";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { WideProjectCard } from "@/components/projects/WideProjectCard";
 import { ProductivityApps } from "@/components/sections/ProductivityApps";
 
 export function Projects() {
   const { t } = useI18n();
 
-  const flagship = projects.find((p) => p.flagship);
-  const priority = projects.filter((p) => p.category === "ai" && !p.flagship);
+  const priority = projects.filter((p) => p.category === "ai");
   const foundations = projects.filter((p) => p.category !== "ai");
 
   return (
@@ -50,16 +50,18 @@ export function Projects() {
           </p>
         </div>
 
-        {flagship ? (
-          <Reveal className="mt-8">
-            <FlagshipCard project={flagship} />
-          </Reveal>
-        ) : null}
-
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {priority.map((project, i) => (
-            <Reveal key={project.id} as="div" delay={i * 80} className="h-full">
-              <ProjectCard project={project} />
+            <Reveal
+              key={project.id}
+              delay={project.wide ? 0 : (i % 2) * 80}
+              className={project.wide ? "min-w-0 md:col-span-2" : "h-full min-w-0"}
+            >
+              {project.wide ? (
+                <WideProjectCard project={project} sideContent={project.id === "data-fuel" ? <FuelComparison /> : undefined} />
+              ) : (
+                <ProjectCard project={project} />
+              )}
             </Reveal>
           ))}
         </div>

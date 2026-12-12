@@ -27,8 +27,8 @@ export interface Project {
   name: string;
   indexSummary: Localized;
   category: ProjectCategory;
-  /** Flagship projects get the large, feature-block treatment. */
-  flagship?: boolean;
+  /** Show the project across both columns of the project grid. */
+  wide?: boolean;
   /** Public source repo vs. public showcase of a private codebase. */
   repoType: RepoType;
   github: string;
@@ -48,7 +48,7 @@ export interface Project {
   product: Localized;
   /** Meaningful engineering decisions. */
   highlights: LocalizedList;
-  /** Verifiable metric chips (flagship + data projects). */
+  /** Verifiable metric chips. */
   metrics?: Localized[];
   /** Transparent note for showcase repositories. */
   note?: Localized;
