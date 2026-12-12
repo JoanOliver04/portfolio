@@ -14,8 +14,8 @@ export const experiences: Experience[] = [
     location: { en: "Sueca, Valencia, Spain", es: "Sueca, Valencia, España" },
     period: { en: "Feb 2025 – May 2025", es: "Feb 2025 – May 2025" },
     summary: {
-      en: "Full-stack web development internship, working with Next.js and C#.",
-      es: "Prácticas de desarrollo web full-stack, trabajando con Next.js y C#.",
+      en: "Full-stack web development with Next.js and C#.",
+      es: "Desarrollo web full stack con Next.js y C#.",
     },
     tech: ["Next.js", "C#"],
   },
@@ -28,8 +28,8 @@ export const experiences: Experience[] = [
     location: { en: "Alzira, Valencia, Spain", es: "Alzira, Valencia, España" },
     period: { en: "Mar 2024 – Jun 2024", es: "Mar 2024 – Jun 2024" },
     summary: {
-      en: "Software development internship, working with Python and MySQL.",
-      es: "Prácticas de desarrollo de software, trabajando con Python y MySQL.",
+      en: "Software development with Python and MySQL.",
+      es: "Desarrollo de software con Python y MySQL.",
     },
     tech: ["Python", "MySQL"],
   },

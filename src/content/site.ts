@@ -9,8 +9,8 @@ export const site = {
   /** Short mark used in the navbar and footer. */
   shortName: "Joan Oliver",
   initials: "JO",
-  roleEn: "Full-Stack Developer",
-  roleEs: "Desarrollador Full-Stack",
+  roleEn: "Junior Full-Stack Developer",
+  roleEs: "Desarrollador full stack junior",
 
   // Contact — email, LinkedIn and GitHub only. No phone number anywhere.
   email: "joanoliverrosell@gmail.com",
@@ -20,8 +20,7 @@ export const site = {
   // Update this to your Vercel/production URL.
   url: "https://joan-portfolio-alpha.vercel.app",
 
-  // Open Graph / social preview image (1200×630). Generated placeholder in /public.
-  ogImage: "/og.png",
+  ogImage: { es: "/joan-oliver-es.png", en: "/joan-oliver-en.png" },
 } as const;
 
 export const locationEn = "Valencia, Spain";

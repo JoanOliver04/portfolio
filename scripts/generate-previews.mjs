@@ -8,6 +8,21 @@ const catalogs = await Promise.all(["projects", "developerTools"].map(name =>
 ));
 const sources = new Set([...catalogs.join("\n").matchAll(/"?src"?:\s*"(\/projects\/[^"]+)"/g)].map(match => match[1]));
 
+// Serve the visible part of the Lexora artwork and a high-DPI portrait.
+const generated = join("public", "project-previews");
+await mkdir(generated, { recursive: true });
+await Promise.all([
+  sharp("public/profile.jpg").resize(160, 160).webp({ quality: 91 }).toFile(join(generated, "portrait.webp")),
+  sharp("public/brighton.jpg").extract({ left: 652, top: 180, width: 548, height: 336 })
+    .webp({ quality: 86 }).toFile(join(generated, "brighton.webp")),
+]);
+
+const covers = new Set([...catalogs.join("\n").matchAll(/"?thumbnail"?:\s*"(\/project-covers\/[^"]+)"/g)].map(match => match[1]));
+for (const src of covers) {
+  const dest = join(generated, src.slice("/project-covers/".length));
+  await sharp(join("public", src)).resize({ width: 320, withoutEnlargement: true }).webp({ quality: 85 }).toFile(dest);
+}
+
 for (const src of sources) {
   const original = join("public", src);
   const dest = join("public", src.replace("/projects/", "/project-previews/"));

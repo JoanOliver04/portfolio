@@ -15,7 +15,7 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       await page.goto(base + path, { waitUntil: "domcontentloaded" });
-      await page.locator("button[aria-haspopup=dialog]:enabled").first().waitFor();
+      await page.locator(".flip:enabled").waitFor({ state: "attached" });
       await action(page);
     } finally {
       await context.close();
@@ -26,8 +26,9 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     await page.locator('main a[href="#projects"]').first().tap();
     await page.locator('#projects nav a[href="#data-fuel"]').tap();
     const card = page.locator("#data-fuel");
-    const opener = card.locator("[aria-haspopup=dialog]");
-    const picker = card.locator("select");
+    const opener = card.locator(".gallery-frame[aria-haspopup=dialog]");
+    const picker = card.locator(".gallery > select");
+    await picker.waitFor();
     const darkModeIndex = await picker.getByRole("option", { name: /Dark mode$/ }).getAttribute("value");
     const screenshotCount = await picker.locator("option").count();
     const indexAfter = (offset) => String((Number(darkModeIndex) + offset) % screenshotCount);
@@ -65,6 +66,15 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
     await page.waitForURL("**/#data-fuel");
+    const otherTrigger = card.locator(".gallery-controls [aria-haspopup=dialog]");
+    await otherTrigger.tap();
+    await dialog.waitFor();
+    await dialog.getByRole("button", { name: "Zoom in" }).tap();
+    await dialog.locator(".zoomed img").evaluate(img => img.decode());
+    assert.ok(await dialog.locator(".zoomed").evaluate(el => el.scrollWidth > el.clientWidth));
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    await page.waitForFunction(() => document.activeElement?.closest(".gallery-controls"));
     await page.goBack();
     await page.waitForURL("**/#projects");
     await page.goto(base + "/en#gallery-data-fuel");
@@ -78,6 +88,7 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     assert.match(html, /<html[^>]+lang="es"/);
     assert.match(html, /<title>[^<]*Desarrollador/);
     const article = page.locator("#planora");
+    await article.locator(".gallery").waitFor();
     const indexIds = await page.locator('#projects nav a[id^="index-"]').evaluateAll((links) => links.map((link) => link.id).sort());
     const returnIds = await page.locator('article a[href^="#index-"]').evaluateAll((links) => links.map((link) => link.hash.slice(1)).sort());
     assert.deepEqual(returnIds, indexIds);
@@ -114,33 +125,69 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     await page.waitForURL("**/es#data-detective");
   }));
 
-  test(device + " wide project cards and responsive grid", () => visit("/en#fitprompt", async page => {
-    const getLayout = () => page.evaluate(() => ["data-fuel", "fitprompt", "data-detective", "minigame-hub"].map((id) => {
-      const card = document.getElementById(id);
-      const { x, y, width, bottom, right } = card.getBoundingClientRect();
-      const galleryWidth = card.querySelector("picture img").getBoundingClientRect().width;
-      return { x, y, width, bottom, right, galleryWidth, overflow: card.scrollWidth - card.clientWidth };
+  // WebKit can acknowledge a viewport change before a mobile page has reflowed.
+  async function resize(page, width, height) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(w => matchMedia("(width: " + w + "px)").matches, width);
+    await page.evaluate(() => new Promise(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
     }));
+  }
 
-    const mobile = await getLayout();
-    for (const [index, card] of mobile.entries()) {
-      assert.equal(card.x, mobile[0].x);
-      assert.equal(card.width, mobile[0].width);
-      assert.ok(card.overflow <= 1);
-      if (index > 0) assert.ok(card.y > mobile[index - 1].bottom);
+  test(device + " responsive index and all nine case studies", () => visit("/es#projects", async page => {
+    const links = page.locator("#projects nav a");
+    const names = await links.evaluateAll(items => items.map(link => link.id.slice(6)));
+    assert.deepEqual(names, ["lexora", "planora", "data-fuel", "fitprompt", "data-detective", "minigame-hub", "book-piece", "brain-craft", "media-batch-converter"]);
+    assert.equal(await page.locator("#productivity-apps a").getAttribute("href"), "#lexora");
+    assert.equal(await page.locator("#developer-tools a").getAttribute("href"), "#media-batch-converter");
+    const widths = [320, 375, 640, 641, 768, 844, 896, 897, 1024, 1280, 1440];
+    for (const width of widths) {
+      await resize(page, width, 840);
+      const firstRow = await links.evaluateAll(items => items.filter(link => link.offsetTop === items[0].offsetTop).length);
+      assert.equal(firstRow, width <= 640 ? 1 : width <= 896 ? 2 : 3, "Project columns at " + width);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Overflow at " + width);
     }
+    const counts = [18, 14, 18, 30, 19, 22, 20, 19, 7];
+    for (const [i, id] of names.entries()) {
+      await resize(page, 375, 812);
+      await links.nth(i).click();
+      const card = page.locator("#" + id);
+      const picker = card.locator(".gallery > select");
+      await picker.waitFor();
+      assert.equal(await picker.locator("option").count(), counts[i]);
+      assert.equal(await page.locator("article:visible").count(), 1);
+      await card.locator(".gallery-frame img").evaluate(img => img.decode());
+      assert.equal(await card.locator(".tour button").count(), 3);
+      await card.locator(".tour button").last().click();
+      await card.locator(".gallery-frame img").evaluate(img => img.decode());
+      assert.equal(await card.locator(".tour button").last().getAttribute("aria-pressed"), "true");
+      for (const width of [320, 768, 1440]) {
+        await resize(page, width, 900);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + " overflows at " + width);
+      }
+      await card.locator("a[href^='#index-']").click();
+      await links.nth(i).waitFor();
+    }
+  }));
 
-    await page.setViewportSize({ width: 1440, height: 900 });
-    const [dataFuel, fitPrompt, dataDetective, miniGameHub] = await getLayout();
-    assert.equal(fitPrompt.x, dataFuel.x);
-    assert.equal(fitPrompt.width, dataFuel.width);
-    assert.equal(fitPrompt.galleryWidth, dataFuel.galleryWidth);
-    assert.ok(fitPrompt.y > dataFuel.bottom);
-    assert.ok(dataDetective.y > fitPrompt.bottom);
-    assert.equal(dataDetective.y, miniGameHub.y);
-    assert.equal(dataDetective.width, miniGameHub.width);
-    assert.ok(dataDetective.right < miniGameHub.x);
-    assert.equal(dataDetective.x, dataFuel.x);
-    assert.equal(miniGameHub.right, dataFuel.right);
+  test(device + " sample, downloads, theme and calculator", () => visit("/es", async page => {
+    await page.locator(".flip").tap();
+    assert.match(await page.locator(".vocab").innerText(), /un billete de ida y vuelta/);
+    await page.locator(".flip").tap();
+    assert.equal(await page.locator(".vocab").innerText(), "a return ticket");
+    assert.equal(await page.locator(".intro a[download]").getAttribute("href"), "/cv/joan-vicent-oliver-rosell-cv-es.pdf");
+    assert.equal(await page.locator("#contact a[download]").count(), 2);
+    const theme = () => page.locator("html").evaluate(el => el.classList.contains("dark"));
+    const start = await theme();
+    await page.getByRole("button", {name: "Cambiar tema claro / oscuro"}).click();
+    assert.notEqual(await theme(), start);
+    await page.locator("#index-data-fuel").click();
+    await page.locator("#data-fuel .gallery").waitFor();
+    await page.locator("#distance").press("Home");
+    assert.match(await page.locator("output").innerText(), /gasolinera A/);
+    await page.locator("#distance").press("End");
+    assert.match(await page.locator("output").innerText(), /gasolinera B/);
+    await page.locator("#distance").press("ArrowLeft");
+    assert.equal(await page.locator("#distance").inputValue(), "14.8");
   }));
 }

@@ -1,26 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { site, locationEn, locationEs } from "@/content/site";
 import type { Locale } from "@/types";
 import { Providers } from "@/components/providers/Providers";
 import "@/app/globals.css";
 
-const sans = Inter({
-  subsets: ["latin"],
+const lato = localFont({
+  src: [
+    { path: "../../app/fonts/lato-latin-400-normal.woff2", weight: "400" },
+    { path: "../../app/fonts/lato-latin-700-normal.woff2", weight: "700" },
+  ],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -28,8 +19,8 @@ export function portfolioMetadata(locale: Locale): Metadata {
   const spanish = locale === "es";
   const title = `${site.name} — ${spanish ? site.roleEs : site.roleEn}`;
   const description = spanish
-    ? "Joan V. Oliver Rosell, desarrollador full-stack en Valencia. Proyectos de desarrollo web, aprendizaje automático y análisis geoespacial con TypeScript, Python e inteligencia artificial aplicada."
-    : "Joan V. Oliver Rosell — Full-Stack Developer in Valencia, Spain. I build data-informed web applications with TypeScript, Python and applied AI, from full-stack products to machine learning and geospatial tools.";
+    ? "Desarrollador full stack junior en Valencia. Conoce mis proyectos con TypeScript y Python y prueba Lexora y Planora sin registro."
+    : "Junior full-stack developer in Valencia, Spain. Explore my TypeScript and Python projects and try Lexora and Planora without signing up.";
   return {
     metadataBase: new URL(site.url),
     title: {
@@ -74,7 +65,7 @@ export function portfolioMetadata(locale: Locale): Metadata {
       description,
       images: [
         {
-          url: site.ogImage,
+          url: site.ogImage[locale],
           width: 1200,
           height: 630,
           alt: `${title}, ${spanish ? locationEs : locationEn}`,
@@ -85,7 +76,7 @@ export function portfolioMetadata(locale: Locale): Metadata {
       card: "summary_large_image",
       title,
       description,
-      images: [site.ogImage],
+      images: [site.ogImage[locale]],
     },
     robots: {
       index: true,
@@ -97,18 +88,18 @@ export function portfolioMetadata(locale: Locale): Metadata {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0C0C0D" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F9F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B2026" },
   ],
   colorScheme: "light dark",
 };
 
 export function PortfolioDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang={locale} suppressHydrationWarning className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={lato.variable}>
       <body>
         <Providers locale={locale}>{children}</Providers>
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

@@ -5,8 +5,7 @@ import { useTheme } from "next-themes";
 import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 
-const controlClass =
-  "inline-flex h-11 items-center justify-center rounded-md border border-border bg-surface/60 text-text transition-colors hover:border-accent/60 hover:text-accent";
+const controlClass = "nav-toggle";
 
 /** Switches between the two languages, showing the target language code. */
 export function LanguageToggle({ className }: { className?: string }) {
@@ -39,9 +38,10 @@ export function LanguageToggle({ className }: { className?: string }) {
         const hash = project ? "#" + project.id : "";
         event.currentTarget.href = path + location.search + hash;
       }}
-      aria-label={t.a11y.language}
-      className={cn(controlClass, "w-12 font-mono text-xs tracking-label disabled:cursor-wait disabled:opacity-60", className)}
+      aria-label={`${locale.toUpperCase()} ${next} · ${t.a11y.language}`}
+      className={cn(controlClass, "lang-toggle", className)}
     >
+      <span aria-hidden="true" className="lang-active">{locale.toUpperCase()}</span>
       <span aria-hidden="true">{next}</span>
     </a>
   );
@@ -79,8 +79,8 @@ export function ThemeToggle({ className }: { className?: string }) {
 function SunIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="22"
+      height="22"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -98,8 +98,8 @@ function SunIcon() {
 function MoonIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="22"
+      height="22"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

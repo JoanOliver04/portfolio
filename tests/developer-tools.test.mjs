@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const contentPath = new URL("../src/content/developerTools.ts", import.meta.url);
-const componentPath = new URL("../src/components/sections/DeveloperTools.tsx", import.meta.url);
+const componentPath = new URL("../src/components/projects/ProjectCase.tsx", import.meta.url);
 
 test("developer tool content is bilingual, public and open source", async () => {
   const content = await readFile(contentPath, "utf8");
@@ -56,8 +56,8 @@ test("external actions are safe and the release action is optional", async () =>
 
   assert.match(component, /target="_blank"/);
   assert.match(component, /rel="noopener noreferrer"/);
-  assert.match(component, /tool\.releaseUrl \?/);
+  assert.match(component, /tool\?\.releaseUrl \?/);
   assert.match(component, /t\.a11y\.opensNewTab/);
-  assert.match(component, /ProjectGallery images=\{tool\.images\}/);
-  assert.match(component, /<article id=\{tool\.id\}/);
+  assert.match(component, /ProjectGallery images=\{images\}/);
+  assert.match(component, /<article id=\{id\}/);
 });

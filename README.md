@@ -1,9 +1,10 @@
 # Joan V. Oliver Rosell — Portfolio
 
-![Joan V. Oliver Rosell — Full-Stack Developer](public/og.png)
+![Joan Oliver — Junior full-stack developer](public/joan-oliver-en.png)
 
-Personal portfolio of a full-stack developer based in Valencia, Spain, focused on
-data-informed products — TypeScript, Python and applied AI.
+I’m a junior full-stack developer based in Alzira, Valencia. I work with
+TypeScript and Python. I built Lexora to practise English and Planora to
+organise my week, and I use both every day.
 
 **Live portfolio** · [English](https://joan-portfolio-alpha.vercel.app/en) · [Español](https://joan-portfolio-alpha.vercel.app/es)
 
@@ -12,83 +13,57 @@ data-informed products — TypeScript, Python and applied AI.
 [GitHub](https://github.com/JoanOliver04) ·
 [joanoliverrosell@gmail.com](mailto:joanoliverrosell@gmail.com)
 
-**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS
+**Stack** Next.js 15 (App Router) · TypeScript · Tailwind CSS
 
 Bilingual (English/Spanish) · light/dark themes · accessible · SEO and Open Graph
 ready · no server, no database, no environment variables.
 
 ---
 
-## Featured work
+## Projects
 
-The **Projects** section opens with Lexora and Planora, two products I use every
-day, followed by the data and applied AI case studies. Each project has a
-screenshot gallery and engineering highlights.
+Try the vocabulary card on the homepage or open any of the nine case studies
+directly. Each one pairs an engineering question with a guided tour, a full
+gallery and a link to the project or its public showcase.
 
 | Project | What it is | Stack |
 | --- | --- | --- |
 | [Lexora](https://lexora-one-alpha.vercel.app/en) | Language study app for creating and importing flashcard decks, practising freely and scheduling reviews with FSRS | Next.js · Supabase · FSRS |
 | [Planora](https://github.com/JoanOliver04/planora) | Planner in production for tasks, habits, schedules, events and Focus, with mobile Web Push — built from scratch and still updated | Next.js · Supabase · PWA |
-| [Mini-Game Hub](https://github.com/JoanOliver04/minigame-hub) | 37 offline-capable browser games, 36 with private friend rooms, and 8 solo duels with move-by-move replay | Next.js · TypeScript · Firebase |
-| [Data Fuel](https://github.com/JoanOliver04/Data_Fuel) | Find the cheapest fill-up by **total cost** (fuel + the drive), with explainable ML price forecasts — 690 tests, 86% coverage | FastAPI · React · scikit-learn · SHAP |
+| [Data Fuel](https://github.com/JoanOliver04/Data_Fuel) | Find the cheapest fill-up by **total cost** (fuel and the drive), with explainable ML price forecasts — 690 tests, 86% coverage | FastAPI · React · scikit-learn · SHAP |
 | [FitPrompt](https://github.com/JoanOliver04/FitPrompt) | Conversational AI coach that turns a real user profile into training and nutrition plans — team project, 2 developers | Next.js · Prisma · Groq / Llama 3.3 · Stripe |
-| [Data Detective](https://github.com/JoanOliver04/Data_Detective) | Quasi-experimental measurement of how mass events move Valencia's air quality — 123 tests, 90% coverage, CI | Python · pandas · Streamlit |
+| [Data Detective](https://github.com/JoanOliver04/Data_Detective) | Compares traffic and air quality across major events in Valencia — 123 tests, 90% coverage, CI | Python · pandas · Streamlit |
+| [Mini-Game Hub](https://github.com/JoanOliver04/minigame-hub) | 37 offline-capable browser games, 36 with private friend rooms, and 8 solo duels with move-by-move replay | Next.js · TypeScript · Firebase |
 | [Book Piece](https://github.com/JoanOliver04/book-piece-showcase) | Marketplace and reading companion for books, comics and manga | Angular · PHP · MySQL |
 | [Brain Craft](https://github.com/JoanOliver04/brain-craft-showcase) | Trivia quiz reimagined as a turn-based RPG | Vanilla JS · Firebase |
+| [Media Batch Converter](https://github.com/JoanOliver04/media-batch-converter) | Batch conversion of images, audio, video and documents with a per-file size comparison | Windows · FFmpeg |
 
----
+### Try it
 
-Lexora opens with its public homepage. Its 14 light-theme screenshots show the
-daily queue, deck and concept libraries, and review screens on desktop and
-mobile. The Brighton demo covers vocabulary, grammar and listening.
-[Try it in English](https://lexora-one-alpha.vercel.app/en/demo) or
-[in Spanish](https://lexora-one-alpha.vercel.app/es/demo).
+- [Lexora](https://joan-portfolio-alpha.vercel.app/en#lexora) follows a review
+  in the verbs deck. Its 18 screenshots include study sessions and statistics.
+  [Try the Brighton lesson](https://lexora-one-alpha.vercel.app/en/demo) without an account.
+- [Planora](https://joan-portfolio-alpha.vercel.app/en#planora) shows how a
+  Focus session survives a closed tab. [Open the demo](https://planora-lake-one.vercel.app/en/demo).
+- [Data Fuel](https://joan-portfolio-alpha.vercel.app/en#data-fuel) lets you
+  change the distance to a fuel station and see when the cheaper price stops
+  saving you money.
+- [FitPrompt](https://joan-portfolio-alpha.vercel.app/en#fitprompt) explains
+  how calculated nutrition targets inform the meal plan suggested by AI.
 
-The Planora gallery opens with the welcome screen, followed by the weekly agenda.
-On desktop the agenda shows all
-seven days. On mobile it shows the selected day. Tasks and events can be added
-directly to a date, and Month opens at the same point in the calendar. The 14
-screenshots also cover Today, tasks, Focus, statistics, reminders and settings.
-The card links to the app and its interactive, account-free demo in the current
-portfolio language. [Try it in English](https://planora-lake-one.vercel.app/en/demo)
-or [in Spanish](https://planora-lake-one.vercel.app/es/demo).
+## How the portfolio works
 
-On 25 November 2026, the [published Planora build](https://github.com/JoanOliver04/planora/actions/runs/45652356307)
-passed 731 unit and component tests, 170 browser tests and a separate performance
-test. The browser matrix skipped four cases by design. The same run passed
-Lighthouse and CodeQL. [Current Planora CI](https://github.com/JoanOliver04/planora/actions/workflows/ci.yml)
-tracks subsequent changes.
-
-## Developer Tools
-
-[Media Batch Converter](https://github.com/JoanOliver04/media-batch-converter)
-is a local batch converter for images, audio, video, and documents. The
-**Developer Tools** entry links to the [Windows x64 release](https://github.com/JoanOliver04/media-batch-converter/releases/tag/v0.4.1)
-and offers a direct ZIP download. Seven screenshots show how to choose files,
-configure the encoders and inspect the savings for each output.
-
----
-
-## Engineering notes
-
-The portfolio itself is built with the same care as the projects it presents:
-
-- **Typed bilingual content.** Every string lives in `src/content/` as data, not
-  markup. English is authored first and the Spanish dictionary is type-checked
-  against it (`const es: Dictionary`), so the two languages can never fall out
-  of sync.
-- **Static-first.** No server code, no database, no environment variables — the
-  whole site prerenders at build time and hosts for free on Vercel (and is
-  exportable to any static host).
-- **Accessible by default.** Semantic landmarks, skip link, keyboard-navigable
-  galleries, visible focus states and `prefers-reduced-motion` support.
-- **Design tokens.** The palette is defined once as CSS variables in
-  `src/app/globals.css` (light and dark) and surfaced to Tailwind, so themes
-  stay consistent without per-component color logic.
-- **Honest content.** Metrics shown on the site are only those documented in
-  each project's own repository.
-
----
+- Next.js prerenders English and Spanish pages. Language changes preserve the
+  current project. Each language has its own CV, metadata and social preview.
+- The system theme is the default. You can override it with the theme button.
+  The two palettes and motion preferences live in `src/app/globals.css`.
+- Project links use URL fragments. The selected case is readable without
+  JavaScript, and only its interactive gallery mounts. The browser’s Back
+  button closes the viewer and restores the control that opened it.
+- `src/content/cases.ts` pairs each engineering question with three real
+  screenshots. The index uses separate mobile and desktop thumbnails.
+- Run `node scripts/generate-brand.mjs` to regenerate the app icons and social
+  previews after changing the monogram, portrait or social artwork.
 
 ## Running locally
 
@@ -99,7 +74,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. `npm run build` produces the production build;
+Open <http://localhost:3000>. `npm run build` produces the production build.
 `npm run lint` runs ESLint. Development and production builds generate WebP
 previews from the gallery screenshots. The full-size viewer uses the originals.
 
@@ -115,15 +90,15 @@ terminal. Set `PORTFOLIO_URL` to test a deployment.
 ```
 src/
 ├── app/          Root layout, page, global styles, SEO/OG metadata
-├── components/   Sections, project cards and galleries, UI primitives
-├── content/      All copy — typed, bilingual (EN/ES)
+├── components/   Sections, case studies and galleries, UI primitives
+├── content/      Typed project data and translations (EN/ES)
 ├── i18n/         Language provider + persistence
-└── hooks/ lib/ types/
+└── lib/ types/
 ```
 
 ---
 
 ## License
 
-© Joan V. Oliver Rosell. All rights reserved. This is a personal site, not a
-template — but the code is public and readable if it's useful as a reference.
+© Joan V. Oliver Rosell. All rights reserved. This repository contains my personal
+portfolio. Lato is distributed under the [SIL Open Font License](src/app/fonts/OFL.txt).

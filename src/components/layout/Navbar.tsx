@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
-import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
-import { Container } from "@/components/ui/primitives";
+import { Container, ArrowIcon } from "@/components/ui/primitives";
 import { LanguageToggle, ThemeToggle } from "@/components/ui/Toggles";
 
-const SECTIONS = ["projects", "experience", "education", "contact"] as const;
+const SECTIONS = ["projects", "experience", "education"] as const;
 
 export function Navbar() {
   const { t } = useI18n();
@@ -45,7 +44,6 @@ export function Navbar() {
     projects: t.nav.projects,
     experience: t.nav.experience,
     education: t.nav.education,
-    contact: t.nav.contact,
   };
 
   return (
@@ -69,90 +67,39 @@ export function Navbar() {
             menuButton.current?.focus();
           }
         }}
-        className={cn(
-          "site-header sticky top-0 z-50 border-b transition-colors duration-300",
-          scrolled || open
-            ? "border-border bg-bg/85 backdrop-blur-md"
-            : "border-transparent bg-transparent",
-        )}
+        className={cn("site-header", (scrolled || open) && "scrolled")}
       >
-        <Container className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
-          <a
-            href="#top"
-            className="group inline-flex items-baseline gap-2 font-display text-lg font-semibold tracking-tight text-text"
-            aria-label={t.a11y.home}
-          >
-            <span>{site.shortName}</span>
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent transition-transform group-hover:scale-125" />
+        <Container className="nav-row">
+          <a href="#top" className="monogram" aria-label={t.a11y.home}>
+            <svg viewBox="0 0 66 36" width="64" height="36" fill="none" stroke="currentColor" strokeWidth="8" aria-hidden="true">
+              <path d="M24 2v19a10 10 0 0 1-20 0" />
+              <circle cx="48" cy="18" r="13" />
+              <circle cx="48" cy="18" r="4.7" fill="var(--signal)" stroke="none" />
+            </svg>
           </a>
-
-          <nav ref={wideNavigation} aria-label={t.a11y.navigation} className="wide-navigation min-w-0 max-w-full flex-wrap items-center gap-1">
-            {SECTIONS.map((key) => (
-              <a
-                key={key}
-                href={`#${key}`}
-                className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-text"
-              >
-                {navLabels[key]}
-              </a>
-            ))}
-            <span className="mx-2 h-5 w-px bg-border" aria-hidden="true" />
-            <LanguageToggle />
-            <ThemeToggle />
+          <nav ref={wideNavigation} aria-label={t.a11y.navigation} className="wide-navigation">
+            {SECTIONS.map((key) => <a key={key} href={`#${key}`}>{navLabels[key]}</a>)}
           </nav>
-
-          <div className="compact-navigation flex max-w-full flex-wrap items-center gap-2">
+          <div className="nav-tools">
             <LanguageToggle />
             <ThemeToggle />
-            <button
-              type="button"
-              ref={menuButton}
-              onClick={() => setOpen((v) => !v)}
-              aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
-              aria-expanded={open}
-              aria-controls="mobile-navigation"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface/60 text-text transition-colors hover:border-accent/60"
-            >
-              <span className="relative block h-3.5 w-4" aria-hidden="true">
-                <span
-                  className={cn(
-                    "absolute left-0 top-0 h-0.5 w-full bg-current transition-transform duration-300",
-                    open && "translate-y-[7px] rotate-45",
-                  )}
-                />
-                <span
-                  className={cn(
-                    "absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 bg-current transition-opacity duration-200",
-                    open && "opacity-0",
-                  )}
-                />
-                <span
-                  className={cn(
-                    "absolute bottom-0 left-0 h-0.5 w-full bg-current transition-transform duration-300",
-                    open && "-translate-y-[7px] -rotate-45",
-                  )}
-                />
-              </span>
+            <a className="nav-contact" href="#contact" onClick={() => setOpen(false)}>
+              {t.hero.contact}<ArrowIcon className="-rotate-45" />
+            </a>
+            <button type="button" ref={menuButton} className="compact-navigation"
+              onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="mobile-navigation"
+              aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}>
+              <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d={open ? "M5 5l14 14m0-14L5 19" : "M2 8h20M2 16h20"} />
+              </svg>
             </button>
           </div>
         </Container>
-
-        <div
-          id="mobile-navigation"
-          hidden={!open}
-          className="compact-navigation max-h-[45dvh] overflow-y-auto border-t border-border"
-        >
+        <div id="mobile-navigation" hidden={!open} className="compact-navigation">
           <Container>
-            <nav aria-label={t.a11y.navigation} className="flex flex-col py-2">
-              {SECTIONS.map((key) => (
-                <a
-                  key={key}
-                  href={`#${key}`}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-border/60 py-3 text-sm text-muted transition-colors last:border-0 hover:text-text"
-                >
-                  {navLabels[key]}
-                </a>
+            <nav aria-label={t.a11y.navigation}>
+              {SECTIONS.map(key => (
+                <a key={key} href={`#${key}`} onClick={() => setOpen(false)}>{navLabels[key]}</a>
               ))}
             </nav>
           </Container>

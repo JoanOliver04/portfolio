@@ -1,92 +1,64 @@
 "use client";
 
-import { useI18n } from "@/i18n/I18nProvider";
-import { projects } from "@/content/projects";
-import { productivityApps } from "@/content/developerTools";
-import { Container, Section, SectionHeading } from "@/components/ui/primitives";
-import { Reveal } from "@/components/ui/Reveal";
+import { useEffect, useRef, useState } from "react";
+import { projectIndex } from "@/content/projectIndex";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
-import { FuelComparison } from "@/components/projects/FuelComparison";
-import { ProjectCard } from "@/components/projects/ProjectCard";
-import { WideProjectCard } from "@/components/projects/WideProjectCard";
-import { ProductivityApps } from "@/components/sections/ProductivityApps";
+import { ProjectCase } from "@/components/projects/ProjectCase";
 
 export function Projects() {
-  const { t } = useI18n();
+  const [active, setActive] = useState("");
+  const origin = useRef<{ id: string; top: number } | null>(null);
 
-  const priority = projects.filter((p) => p.category === "ai");
-  const foundations = projects.filter((p) => p.category !== "ai");
+  useEffect(() => {
+    let frame = 0;
+    let previous = "";
+    function sync() {
+      const hash = location.hash.slice(1);
+      const id = hash.replace(/^gallery-/, "");
+      const project = projectIndex.find(item => item.id === id);
+      setActive(project?.id ?? "");
+      cancelAnimationFrame(frame);
+      // The gallery owns focus while its dialog opens and closes.
+      if (project && previous !== id && hash === id) {
+        frame = requestAnimationFrame(() => {
+          const article = document.getElementById(id);
+          if (!article || (article.contains(document.activeElement) && article !== document.activeElement)) return;
+          article.focus({ preventScroll: true });
+          article.scrollIntoView({ block: "start", behavior: "instant" });
+        });
+      } else if (hash.startsWith("index-") || (previous && hash === "projects")) {
+        const linkId = hash === "projects" ? "index-" + previous : hash;
+        frame = requestAnimationFrame(() => {
+          const link = document.getElementById(linkId);
+          if (!link) return;
+          link.focus({ preventScroll: true });
+          const saved = origin.current;
+          if (saved?.id === linkId && saved.top > 0 && saved.top < innerHeight - 44) {
+            window.scrollBy({ top: link.getBoundingClientRect().top - saved.top, behavior: "instant" });
+          } else {
+            link.scrollIntoView({ block: "center", behavior: "instant" });
+          }
+        });
+      }
+      previous = project?.id ?? "";
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("pageshow", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("pageshow", sync);
+    };
+  }, []);
 
   return (
-    <Section id="projects">
-      <Container>
-        <SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} lead={t.projects.subtitle} />
-        <ProjectIndex />
-
-        {productivityApps.length > 0 ? (
-          <div id="productivity-apps" className="mt-12">
-            <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-label text-accent">
-              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
-              {t.projects.liveEyebrow}
-            </p>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-              {t.projects.liveLead}
-            </p>
-            <div className="mt-6">
-              <ProductivityApps />
-            </div>
-          </div>
-        ) : null}
-
-        <div className="mt-16">
-          <div className="flex items-center gap-4">
-            <h3 className="font-display text-xl font-semibold tracking-tight text-text">
-              {t.projects.aiTitle}
-            </h3>
-            <span className="h-px flex-1 bg-border" aria-hidden="true" />
-          </div>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            {t.projects.aiLead}
-          </p>
-        </div>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {priority.map((project, i) => (
-            <Reveal
-              key={project.id}
-              delay={project.wide ? 0 : (i % 2) * 80}
-              className={project.wide ? "min-w-0 md:col-span-2" : "h-full min-w-0"}
-            >
-              {project.wide ? (
-                <WideProjectCard project={project} sideContent={project.id === "data-fuel" ? <FuelComparison /> : undefined} />
-              ) : (
-                <ProjectCard project={project} />
-              )}
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Foundations */}
-        <div className="mt-16">
-          <div className="flex items-center gap-4">
-            <h3 className="font-display text-xl font-semibold tracking-tight text-text">
-              {t.projects.moreTitle}
-            </h3>
-            <span className="h-px flex-1 bg-border" aria-hidden="true" />
-          </div>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            {t.projects.moreSubtitle}
-          </p>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {foundations.map((project, i) => (
-              <Reveal key={project.id} as="div" delay={i * 80} className="h-full">
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </Section>
+    <section id="projects">
+      <ProjectIndex remember={link => { origin.current = { id: link.id, top: link.getBoundingClientRect().top }; }} />
+      {projectIndex.map((project, i) => (
+        <ProjectCase key={project.id} project={project} active={active === project.id}
+          next={projectIndex[(i + 1) % projectIndex.length]} />
+      ))}
+    </section>
   );
 }

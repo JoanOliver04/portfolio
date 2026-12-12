@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const contentPath = new URL("../src/content/developerTools.ts", import.meta.url);
-const componentPath = new URL("../src/components/sections/ProductivityApps.tsx", import.meta.url);
+const componentPath = new URL("../src/components/projects/ProjectCase.tsx", import.meta.url);
 const pagePath = new URL("../src/components/Portfolio.tsx", import.meta.url);
 const projectsPath = new URL("../src/content/projects.ts", import.meta.url);
 
@@ -34,20 +34,24 @@ test("Planora is presented as a bilingual productivity app", async () => {
   assert.doesNotMatch(academicProjects, /id: "planora"/);
 });
 
-test("Productivity apps lead the Projects section before the AI list", async () => {
+test("The case index keeps both daily apps ahead of data projects and desktop tools", async () => {
   const component = await readFile(componentPath, "utf8");
   const page = await readFile(pagePath, "utf8");
-  const projectsSection = await readFile(
-    new URL("../src/components/sections/Projects.tsx", import.meta.url),
-    "utf8",
-  );
+  const index = await readFile(new URL("../src/content/projectIndex.ts", import.meta.url), "utf8");
+  assert.match(component, /t\.productivityApps\.tryDemo/);
+  assert.match(index, /\.\.\.productivityApps, \.\.\.projects, \.\.\.developerTools/);
+  assert.match(page, /<Hero \/>[\s\S]*<Experience \/>[\s\S]*<Projects \/>[\s\S]*<Education \/>/);
+});
 
-  assert.match(component, /productivityApps\.map/);
-  assert.match(component, /t\.productivityApps/);
-  assert.match(projectsSection, /id="productivity-apps"/);
-  assert.match(projectsSection, /<ProductivityApps \/>/);
-  assert.ok(projectsSection.indexOf("<ProductivityApps />") < projectsSection.indexOf("aiTitle"));
-  assert.ok(projectsSection.indexOf("aiTitle") < projectsSection.indexOf("<WideProjectCard"));
-  assert.ok(page.indexOf("<Projects />") < page.indexOf("<DeveloperTools />"));
-  assert.doesNotMatch(page, /<ProductivityApps \/>/);
+test("Every guided screenshot resolves to a real gallery item", async () => {
+  const [tools, apps, cases] = await Promise.all([contentPath, projectsPath, new URL("../src/content/cases.ts", import.meta.url)].map(file => readFile(file, "utf8")));
+  const projects = [...(tools + apps).matchAll(/\n    id: "([^"]+)"/g)];
+  assert.equal(projects.length, 9);
+  for (const [, id] of projects) {
+    const section = cases.split("\n  " + (id.includes("-") ? JSON.stringify(id) : id) + ": {")[1]?.split("\n  },")[0];
+    assert.ok(section, id);
+    const steps = [...section.matchAll(/step\("([^"]+)"/g)];
+    assert.equal(steps.length, 3);
+    for (const [, filename] of steps) assert.ok((tools + apps).includes("/projects/" + id + "/" + filename), id + "/" + filename);
+  }
 });

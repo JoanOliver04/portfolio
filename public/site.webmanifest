@@ -1,11 +1,11 @@
 {
   "name": "Joan V. Oliver Rosell — Full-Stack Developer",
   "short_name": "Joan Oliver",
-  "description": "Portfolio of Joan V. Oliver Rosell — Full-Stack Developer building data-informed products.",
+  "description": "Portfolio of Joan V. Oliver Rosell — Junior Full-Stack Developer working with TypeScript and Python.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0C0C0D",
-  "theme_color": "#0C0C0D",
+  "background_color": "#0B2026",
+  "theme_color": "#0B2026",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
