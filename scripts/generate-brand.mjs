@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { copyFile, readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 // One-time static export. The portfolio never needs a runtime image service.
@@ -42,3 +42,5 @@ for (const lang of ["es", "en"]) {
   </svg>`;
   await sharp(Buffer.from(svg)).png().toFile(`public/joan-oliver-${lang}.png`);
 }
+// Keep existing links to the original Spanish social preview up to date.
+await copyFile("public/joan-oliver-es.png", "public/og.png");

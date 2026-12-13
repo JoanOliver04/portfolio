@@ -101,6 +101,19 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
   }));
 
+  test(device + " Lexora deck imports are independent of my personal English level", () => visit("/es#lexora", async page => {
+    for (const lang of ["es", "en"]) {
+      if (lang === "en") await page.goto(base + "/en#lexora");
+      const details = page.locator("#lexora details");
+      await details.locator("summary").click();
+      const text = await details.innerText();
+      assert.doesNotMatch(text, /\bB1\b/i);
+      assert.match(text, lang === "es" ? /idioma y el nivel/i : /language and level/i);
+      assert.match(text, /TXT.*CSV/);
+      assert.match(await page.locator("#education").innerText(), /\bB1\b/);
+    }
+  }));
+
   test(device + " compact navigation dismissal", () => visit("/", async page => {
     const menu = page.locator("button[aria-controls=mobile-navigation]");
     await menu.tap();

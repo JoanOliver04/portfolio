@@ -23,13 +23,13 @@ export const productivityApps: DeveloperTool[] = [
     highlights: {
       en: [
         "Each card keeps its own learning state. PostgreSQL saves the new schedule and its review log in one transaction, so retrying a save does not duplicate a review.",
-        "Import TXT or CSV decks with a preview and duplicate detection, or practise a B1 deck with shared readings and audio.",
+        "Choose the language and level you want to study. Import your own decks from TXT or CSV files, preview the cards and check for duplicates before saving.",
         "Course statistics show review activity, difficult cards and upcoming reviews. Each account can download and restore a backup, including model audio.",
         "Installable bilingual PWA with keyboard controls and private courses protected by Supabase row-level security.",
       ],
       es: [
         "Cada tarjeta tiene su propio estado de aprendizaje. PostgreSQL guarda la nueva fecha y el historial en una transacción, de modo que reintentar el guardado no duplica el repaso.",
-        "Importa mazos TXT o CSV con vista previa y detección de duplicados, o practica con mazos de destrezas B1 que comparten lecturas y audios.",
+        "Elige el idioma y el nivel que quieres estudiar. Puedes importar tus propios mazos en TXT o CSV, revisar las tarjetas y detectar duplicados antes de guardarlas.",
         "Las estadísticas del curso muestran actividad, tarjetas difíciles y próximos repasos. Cada cuenta puede descargar y restaurar una copia con sus audios modelo.",
         "PWA bilingüe instalable con atajos de teclado y cursos privados protegidos por permisos por fila en Supabase.",
       ],
@@ -188,8 +188,8 @@ export const productivityApps: DeveloperTool[] = [
           "es": "Conceptos"
         },
         "caption": {
-          "en": "Concept library with B1 vocabulary and grammar examples and the form for adding a concept",
-          "es": "Biblioteca con ejemplos de vocabulario y gramática B1, y el formulario para crear un concepto"
+          "en": "Concept library with vocabulary and grammar examples and the form for adding a concept",
+          "es": "Biblioteca con ejemplos de vocabulario y gramática y el formulario para crear un concepto"
         }
       },
       {

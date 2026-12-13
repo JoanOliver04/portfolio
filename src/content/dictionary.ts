@@ -33,7 +33,7 @@ const en = {
   },
   hero: {
     title: "Junior full-stack developer",
-    subtitle: "I work with TypeScript and Python. I built Lexora to practise English and Planora to organise my week. I use both every day.",
+    subtitle: "I build web applications and APIs with TypeScript and Python. I’m looking for a team where I can help take a product from the first prototype to launch and improve it based on user feedback.",
     location: "Alzira, Valencia",
     availability: "Available for full-time work",
     reveal: "Show translation",
@@ -133,7 +133,7 @@ const es: Dictionary = {
   },
   hero: {
     title: "Desarrollador full stack junior",
-    subtitle: "Trabajo con TypeScript y Python. Creé Lexora para repasar inglés y Planora para organizar mi semana. Uso las dos a diario.",
+    subtitle: "Desarrollo aplicaciones web y APIs con TypeScript y Python. Busco un equipo donde pueda contribuir desde el primer prototipo hasta el lanzamiento y seguir mejorando el producto con sus usuarios.",
     location: "Alzira, Valencia",
     availability: "Disponible a jornada completa",
     reveal: "Ver significado",

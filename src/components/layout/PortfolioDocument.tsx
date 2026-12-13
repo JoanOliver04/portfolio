@@ -66,6 +66,7 @@ export function portfolioMetadata(locale: Locale): Metadata {
       images: [
         {
           url: site.ogImage[locale],
+          type: "image/png",
           width: 1200,
           height: 630,
           alt: `${title}, ${spanish ? locationEs : locationEn}`,
