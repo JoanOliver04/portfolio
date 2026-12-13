@@ -104,8 +104,11 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
   test(device + " Lexora deck imports are independent of my personal English level", () => visit("/es#lexora", async page => {
     for (const lang of ["es", "en"]) {
       if (lang === "en") await page.goto(base + "/en#lexora");
+      // The gallery mounts above the summary after the fragment is resolved.
+      await page.locator("#lexora .gallery").waitFor();
       const details = page.locator("#lexora details");
       await details.locator("summary").click();
+      await details.locator("li").first().waitFor();
       const text = await details.innerText();
       assert.doesNotMatch(text, /\bB1\b/i);
       assert.match(text, lang === "es" ? /idioma y el nivel/i : /language and level/i);
