@@ -15,10 +15,12 @@ export function Experience() {
         </div>
         {experiences.map(job => (
           <div key={job.company}>
-            <p className="period">{job.period[locale]}</p>
+            <p className="period">
+              <span>{job.period[locale]}</span> <span>{job.shortLocation}</span>
+            </p>
             <h3>{job.company}</h3>
+            <p className="job-role">{job.role[locale]}</p>
             <p>{job.summary[locale]}</p>
-            <span className="sr-only">{job.location[locale]}</span>
           </div>
         ))}
       </Container>

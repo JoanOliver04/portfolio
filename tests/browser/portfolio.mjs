@@ -117,6 +117,20 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     }
   }));
 
+  for (const [locale, imagina, alzimatic] of [
+    ["es", "Desarrollador full stack (DAW)", "Desarrollador de software (DAM)"],
+    ["en", "Full-stack developer intern", "Software development intern"],
+  ]) {
+    test(device + " visible internship roles and locations in " + locale, () => visit("/" + locale + "#experience", async page => {
+      const section = page.locator("#experience");
+      for (const label of [imagina, "Sueca, Valencia", alzimatic, "Alzira, Valencia"]) {
+        const field = section.getByText(label, { exact: true });
+        assert.ok(await field.isVisible(), label);
+        assert.ok((await field.boundingBox()).width > 1, label + " must not be screen-reader only");
+      }
+    }));
+  }
+
   test(device + " compact navigation dismissal", () => visit("/", async page => {
     const menu = page.locator("button[aria-controls=mobile-navigation]");
     await menu.tap();

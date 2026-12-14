@@ -36,6 +36,7 @@ export function Contact() {
           <div>
             <h2>{t.nav.contact}</h2>
             <p>{t.contact.message}</p>
+            <p>{t.contact.availability}</p>
           </div>
           <div>
             <a className="email" ref={emailLink} href={`mailto:${site.email}`}>

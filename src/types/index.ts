@@ -60,6 +60,7 @@ export interface Experience {
   role: Localized;
   company: string;
   location: Localized;
+  shortLocation: string;
   period: Localized;
   summary: Localized;
   tech: string[];

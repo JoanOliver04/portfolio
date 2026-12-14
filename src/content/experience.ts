@@ -7,30 +7,32 @@ import type { Experience } from "@/types";
 export const experiences: Experience[] = [
   {
     role: {
-      en: "Full-Stack Web Developer Intern",
-      es: "Desarrollador Web Full-Stack (prácticas)",
+      en: "Full-stack developer intern",
+      es: "Desarrollador full stack (DAW)",
     },
     company: "Imagina IT Solutions",
+    shortLocation: "Sueca, Valencia",
     location: { en: "Sueca, Valencia, Spain", es: "Sueca, Valencia, España" },
-    period: { en: "Feb 2025 – May 2025", es: "Feb 2025 – May 2025" },
+    period: { en: "Feb 2025 – May 2025", es: "feb 2025 – may 2025" },
     summary: {
-      en: "Full-stack web development with Next.js and C#.",
-      es: "Desarrollo web full stack con Next.js y C#.",
+      en: "A client needed to see discrepancies for each machine. I built a chart view in Next.js for the internal web app and updated ImaCash, the desktop app built with C# and .NET.",
+      es: "Un cliente necesitaba consultar las discrepancias de cada máquina. Creé una vista con gráficos en Next.js para la web interna y adapté ImaCash, la aplicación de escritorio en C# y .NET.",
     },
-    tech: ["Next.js", "C#"],
+    tech: ["Next.js", "C#", ".NET", "MongoDB", "MySQL", "Redis"],
   },
   {
     role: {
-      en: "Software Development Intern",
-      es: "Desarrollo de Software (prácticas)",
+      en: "Software development intern",
+      es: "Desarrollador de software (DAM)",
     },
     company: "Recreativos Alzimatic S.L.",
+    shortLocation: "Alzira, Valencia",
     location: { en: "Alzira, Valencia, Spain", es: "Alzira, Valencia, España" },
-    period: { en: "Mar 2024 – Jun 2024", es: "Mar 2024 – Jun 2024" },
+    period: { en: "Mar 2024 – Jun 2024", es: "mar 2024 – jun 2024" },
     summary: {
-      en: "Software development with Python and MySQL.",
-      es: "Desarrollo de software con Python y MySQL.",
+      en: "A fellow intern and I built a Python tool that ranked visits by priority and exported a CSV file for the provider’s route planner. The company adopted our tool to schedule its technicians’ daily visits.",
+      es: "Un compañero y yo desarrollamos una herramienta en Python que ordenaba las visitas por prioridad y generaba un CSV para el planificador de rutas del proveedor. La empresa adoptó nuestra herramienta para organizar el trabajo diario de sus técnicos.",
     },
-    tech: ["Python", "MySQL"],
+    tech: ["Python", "MySQL", "GitHub"],
   },
 ];

@@ -198,17 +198,26 @@ html[lang="en"] .vocab { min-height: 5.625rem; }
   .meaning { font-size: 1.075rem; }
 }
 .internships { background: rgb(var(--surface-2)); }
-.internships .wrap { display: grid; grid-template-columns: .92fr 1fr 1fr; gap: 2.5rem; padding-block: 3.5rem; }
-.internships .wrap > div:last-child { border-left: 1px solid rgb(var(--border)); padding-left: 2.5rem; }
+.internships .wrap { display: grid; grid-template-columns: .68fr 1fr 1fr; padding-block: 3.5rem; }
 .internships h2 { font-size: clamp(2rem, 3vw, 2.625rem); }
 .internships h3 { margin-top: .7rem; font-size: clamp(1.32rem, 1.85vw, 1.63rem); }
 .internships p, .credentials p { color: rgb(var(--muted)); margin-top: .6rem; font-size: 1.13rem; }
-.internships .period { margin-top: 0; font-size: 1rem; }
-@media (max-width: 51.99rem) {
+.internships .period { display: flex; flex-wrap: wrap; align-items: center; column-gap: .65rem; margin-top: 0; font-size: 1rem; }
+.internships .period span + span { border-left: 1px solid rgb(var(--border)); padding-left: .65rem; line-height: 1.15; }
+.internships .job-role { margin-top: .35rem; font-weight: 600; color: inherit; }
+@media (min-width: 48rem) {
+  .internships .wrap > div:nth-child(2) { padding-right: min(2.25vw, 2rem); }
+  .internships .wrap > div:last-child { border-left: 1px solid rgb(var(--border)); padding-left: min(2.25vw, 2rem); }
+}
+@media (min-width: 48rem) and (max-width: 74rem) {
+  .internships .wrap { grid-template-columns: 1fr 1fr; row-gap: 2rem; padding-block: 2.75rem; }
+  .internships .wrap > div:first-child { grid-column: 1 / -1; }
+}
+@media (width < 48rem) {
   .internships .wrap { grid-template-columns: 1fr; gap: 1.35rem; padding-block: 2.1rem; }
-  .internships .wrap > div:last-child { border: 0; padding: 0; }
-  .internships p { font-size: 1rem; margin-top: .2rem; }
-  .internships h3 { margin-top: .25rem; }
+  .internships .wrap > div:last-child { border-top: 1px solid rgb(var(--border)); padding-top: 1.35rem; }
+  .internships p { font-size: 1rem; }
+  .internships h3 { margin-top: .4rem; }
 }
 
 /* Hashes keep the original public project URLs and work before hydration. */
@@ -402,6 +411,7 @@ footer {
 .contact-grid { padding-block: 4rem 3rem; }
 .contact-grid h2 { font-family: var(--font-display); letter-spacing: -.05em; font-size: clamp(2.8rem, 4.7vw, 4.3rem); }
 .contact-grid p { margin-top: 1.4rem; color: inherit; max-width: 37rem; }
+.contact-grid p + p { margin-top: .85rem; }
 .email { font-size: clamp(1.17rem, 2.2vw, 2rem); letter-spacing: -.026em; max-width: 100%; }
 .email svg, .social { color: rgb(var(--accent)); }
 .social, .sign-off { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem; }

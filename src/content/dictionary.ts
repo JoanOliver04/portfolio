@@ -33,7 +33,7 @@ const en = {
   },
   hero: {
     title: "Junior full-stack developer",
-    subtitle: "I build web applications and APIs with TypeScript and Python. I’m looking for a team where I can help take a product from the first prototype to launch and improve it based on user feedback.",
+    subtitle: "I develop web apps and APIs with TypeScript and Python. I built Lexora to practise English and Planora to organise my week. I use both every day and keep improving them.",
     location: "Alzira, Valencia",
     availability: "Available for full-time work",
     reveal: "Show translation",
@@ -95,7 +95,8 @@ const en = {
   },
   experience: { title: "Internships" },
   contact: {
-    message: "I’m looking for my first full-time role as a full-stack developer. I’m particularly interested in web applications, APIs and AI integration.",
+    message: "I’m looking for my first full-time role in software development. I’d like to join a team that listens to users when deciding what to improve.",
+    availability: "I can start immediately and work remotely from Spain or in a hybrid or on-site role in the Valencia area.",
     copyEmail: "Copy email address",
     copied: "Address copied.",
     manualCopy: "Select the address and use Copy.",
@@ -133,7 +134,7 @@ const es: Dictionary = {
   },
   hero: {
     title: "Desarrollador full stack junior",
-    subtitle: "Desarrollo aplicaciones web y APIs con TypeScript y Python. Busco un equipo donde pueda contribuir desde el primer prototipo hasta el lanzamiento y seguir mejorando el producto con sus usuarios.",
+    subtitle: "Desarrollo aplicaciones web y APIs con TypeScript y Python. Creé Lexora para estudiar inglés y Planora para organizar mi semana. Uso las dos a diario y sigo mejorándolas.",
     location: "Alzira, Valencia",
     availability: "Disponible a jornada completa",
     reveal: "Ver significado",
@@ -195,7 +196,8 @@ const es: Dictionary = {
   },
   experience: { title: "Prácticas en empresa" },
   contact: {
-    message: "Busco mi primer puesto a jornada completa como desarrollador full stack. Me interesa trabajar en aplicaciones web, APIs e integración de IA.",
+    message: "Busco mi primer puesto a jornada completa en desarrollo de software. Me gustaría trabajar con un equipo que escuche a sus usuarios para decidir qué mejorar.",
+    availability: "Puedo incorporarme de inmediato y trabajar en remoto desde España o de forma híbrida o presencial en la zona de Valencia.",
     copyEmail: "Copiar dirección",
     copied: "Dirección copiada.",
     manualCopy: "Selecciona la dirección y usa Copiar.",
