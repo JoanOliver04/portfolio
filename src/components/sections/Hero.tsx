@@ -7,7 +7,7 @@ import { dictionary } from "@/content/dictionary";
 import { site } from "@/content/site";
 import { productivityApps } from "@/content/developerTools";
 import { Container, ArrowIcon } from "@/components/ui/primitives";
-import { CvDownload } from "@/components/ui/CvDownload";
+import { CvDownload, CvLink } from "@/components/ui/CvDownload";
 
 const lexora = productivityApps.find(app => app.id === "lexora")!;
 
@@ -72,7 +72,10 @@ export function Hero() {
         <p className="summary">{t.hero.subtitle}</p>
         <div className="intro-links">
           <a href="#projects" className="action primary">{t.hero.viewProjects}<ArrowIcon className="rotate-90" /></a>
-          <CvDownload />
+          <div className="cv-actions">
+            <CvLink />
+            <CvDownload variant="link" />
+          </div>
         </div>
       </div>
       <BrightonTicket />

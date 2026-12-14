@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { site } from "@/content/site";
 import { ArrowIcon, Container } from "@/components/ui/primitives";
-import { CvDownload } from "@/components/ui/CvDownload";
+import { CvDownload, CvLink } from "@/components/ui/CvDownload";
 
 export function Contact() {
   const { t, ready, locale } = useI18n();
@@ -52,6 +52,7 @@ export function Contact() {
               <button type="button" disabled={!ready} onClick={copyEmail}>{t.contact.copyEmail}</button>
               <span role="status">{copyStatus && t.contact[copyStatus]}</span>
             </div>
+            <CvLink compact />
             <div className="downloads">
               <CvDownload language={locale} />
               <CvDownload language={locale === "en" ? "es" : "en"} />

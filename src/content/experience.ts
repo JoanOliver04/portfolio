@@ -4,13 +4,13 @@ import type { Experience } from "@/types";
  * Internships are presented as internships. No responsibilities, results,
  * clients or achievements beyond what can be stated plainly and truthfully.
  */
-export const experiences: Experience[] = [
+export const experiences = [
   {
     role: {
       en: "Full-stack developer intern",
       es: "Desarrollador full stack (DAW)",
     },
-    company: "Imagina IT Solutions",
+    company: "Imagina IT Solutions" as const,
     shortLocation: "Sueca, Valencia",
     location: { en: "Sueca, Valencia, Spain", es: "Sueca, Valencia, España" },
     period: { en: "Feb 2025 – May 2025", es: "feb 2025 – may 2025" },
@@ -25,7 +25,7 @@ export const experiences: Experience[] = [
       en: "Software development intern",
       es: "Desarrollador de software (DAM)",
     },
-    company: "Recreativos Alzimatic S.L.",
+    company: "Recreativos Alzimatic S.L." as const,
     shortLocation: "Alzira, Valencia",
     location: { en: "Alzira, Valencia, Spain", es: "Alzira, Valencia, España" },
     period: { en: "Mar 2024 – Jun 2024", es: "mar 2024 – jun 2024" },
@@ -35,4 +35,4 @@ export const experiences: Experience[] = [
     },
     tech: ["Python", "MySQL", "GitHub"],
   },
-];
+] satisfies Experience[];

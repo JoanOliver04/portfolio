@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { chromium, webkit, devices } from "playwright-core";
 
@@ -20,6 +21,75 @@ for (const [engine, device] of [[chromium, "Pixel 7"], [webkit, "iPhone 13"]]) {
     } finally {
       await context.close();
     }
+  }
+
+  for (const lang of ["es", "en"]) {
+    const other = lang === "es" ? "en" : "es";
+    const path = "/" + lang + "/cv";
+    test(device + " static CV without JavaScript " + lang, async () => {
+      const context = await browser.newContext({ ...devices[device], javaScriptEnabled: false });
+      try {
+        const page = await context.newPage();
+        await page.goto(base + path);
+        await page.reload();
+        assert.equal(await page.locator("main h1").count(), 1);
+        assert.match(await page.locator("main").innerText(), /ImaCash/);
+        assert.equal(await page.locator("iframe, object, embed, a[href^='tel:']").count(), 0);
+        assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://joan-portfolio-alpha.vercel.app" + path);
+        const ids = ["lexora", "planora", "data-fuel", "fitprompt"];
+        assert.deepEqual(await page.locator("h3 a").evaluateAll(links => links.map(a => a.pathname + a.hash)),
+          ids.map(id => "/" + lang + "#" + id));
+        await page.locator("nav a[hreflang]").first().click();
+        await page.waitForURL(base + "/" + other + "/cv");
+        await page.locator("nav > a").click();
+        await page.waitForURL(base + "/" + other);
+      } finally {
+        await context.close();
+      }
+    });
+
+    test(device + " web CV and official PDF " + lang, () => visit("/" + lang, async page => {
+      const requests = [];
+      page.context().on("request", r => { if (r.url().includes(".pdf")) requests.push(r.url()); });
+      await page.locator(".flip").tap();
+      const revealed = await page.locator(".vocab").innerText();
+      for (const area of [".intro", "#contact"]) {
+        const link = page.locator(area + ' a[href="' + path + '"]');
+        await link.scrollIntoViewIfNeeded();
+        const y = await page.evaluate(() => scrollY);
+        const [cv] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+        await cv.waitForURL(base + path);
+        await cv.locator("main h1").waitFor();
+        assert.equal(await cv.evaluate(() => window.opener), null);
+        assert.deepEqual(requests, []);
+        if (area === ".intro") {
+          for (const width of [320, 390, 768, 1024, 1440]) {
+            await cv.setViewportSize({ width, height: 900 });
+            assert.ok(await cv.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+          }
+          await cv.locator("nav .lang-toggle").click();
+          await cv.waitForURL(base + "/" + other + "/cv");
+          await cv.locator("nav .lang-toggle").click();
+          await cv.waitForURL(base + path);
+        }
+        await cv.close();
+        assert.ok(Math.abs(await page.evaluate(() => scrollY) - y) < 3);
+        assert.equal(await page.locator(".vocab").innerText(), revealed);
+      }
+      async function download(tab, link, locale) {
+        const pdf = "/cv/joan-vicent-oliver-rosell-cv-" + locale + ".pdf";
+        assert.equal(await link.getAttribute("href"), pdf);
+        const [file] = await Promise.all([tab.waitForEvent("download"), link.click()]);
+        assert.equal(file.suggestedFilename(), "Joan_Vicent_Oliver_Rosell_CV_" + locale.toUpperCase() + ".pdf");
+        assert.ok((await readFile(await file.path())).equals(await readFile("public" + pdf)));
+      }
+      await download(page, page.locator(".intro a[download]"), lang);
+      for (const locale of [lang, other]) {
+        await download(page, page.locator('#contact a[download][hreflang="' + locale + '"]'), locale);
+      }
+      await page.goto(base + path);
+      await download(page, page.locator("nav a[download]"), lang);
+    }));
   }
 
   test(device + " gallery, browser history and focus", () => visit("/", async page => {

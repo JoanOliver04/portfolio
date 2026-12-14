@@ -8,17 +8,18 @@ import { cn } from "@/lib/utils";
 const controlClass = "nav-toggle";
 
 /** Switches between the two languages, showing the target language code. */
-export function LanguageToggle({ className }: { className?: string }) {
+export function LanguageToggle({ className, cv = false }: { className?: string; cv?: boolean }) {
   const { locale, t } = useI18n();
   const next = locale === "en" ? "ES" : "EN";
-  const path = "/" + next.toLowerCase();
+  const path = "/" + next.toLowerCase() + (cv ? "/cv" : "");
   const [suffix, setSuffix] = useState("");
   useEffect(() => {
+    if (cv) return;
     const sync = () => setSuffix(location.search + location.hash);
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, []);
+  }, [cv]);
 
   return (
     <span className="languages">
@@ -27,6 +28,7 @@ export function LanguageToggle({ className }: { className?: string }) {
         href={path + suffix}
         hrefLang={next.toLowerCase()}
         onClick={(event) => {
+          if (cv) return;
           // An explicit deep link is stable even during viewport or scroll restoration.
           if (location.hash) {
             event.currentTarget.href = path + location.search + location.hash;

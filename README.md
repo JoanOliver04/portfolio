@@ -98,6 +98,20 @@ src/
 
 ---
 
+## Updating the web CV
+
+The static pages at `/es/cv` and `/en/cv` use the public PDFs in `public/cv/`
+as their editorial source. Keep the existing download paths. When replacing
+either PDF, update the corresponding text in `src/content/cv.ts` in the same
+change. Check shared names and dates in `experience.ts`, project IDs and
+repository/demo URLs in `projectIndex.ts` and its source files, and contact
+details in `site.ts`. Use only the public versions. Check visible text, PDF
+metadata and embedded links for private details before publishing.
+
+Run the browser checks above, compare both routes with their PDFs, preview
+printing in both themes and verify the downloads against the originals.
+The web pages do not read or fetch the PDFs at runtime.
+
 ## License
 
 © Joan V. Oliver Rosell. All rights reserved. This repository contains my personal
